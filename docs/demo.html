@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-aftermidnight-mode="static">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AfterMidnight | Measured evidence film</title>
+<meta name="theme-color" content="#101a20">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#101a20;color:#f2f5f3;line-height:1.6}
+main{max-width:1080px;margin:auto;padding:clamp(20px,4vw,56px)}
+a{color:#6ee0cc}a:focus-visible,video:focus-visible{outline:3px solid #ffcc6d;outline-offset:4px}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-weight:650;color:#ffcc6d;font-size:.8rem}
+h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.1;margin:.3em 0}p{max-width:76ch;color:#b6c4c8}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid #31434b;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.actions{display:flex;flex-wrap:wrap;gap:1rem;margin:1.5rem 0}.actions a{display:inline-block;border:1px solid #476069;padding:.6em 1em;border-radius:8px;text-decoration:none}
+small{color:#a9bac0}
+</style>
+</head>
+<body>
+<main><a href="./?case=H20&amp;seed=42">← Explore the benchmark</a>
+<header><div class="eyebrow">AfterMidnight / Sentry Agent Tracing</div><h1>The midnight bug.</h1>
+<p>A 113-second narrated explanation of actual Sentry captures, an independently labeled synthetic shuttle experiment, and the observed accuracy/token/latency trade-offs. The rider and timetable are fictional; model and tool executions are real.</p></header>
+<video controls playsinline preload="metadata" poster="media/demo-poster.png" aria-label="AfterMidnight evidence demo">
+<source src="media/AfterMidnight-Demo.mp4" type="video/mp4">
+<track src="media/AfterMidnight-Demo.vtt" kind="captions" srclang="en" label="English captions" default>
+Your browser does not support HTML video. <a href="media/AfterMidnight-Demo.mp4">Download the demonstration MP4.</a>
+</video>
+<div class="actions"><a href="media/AfterMidnight-Demo.mp4" download>Download MP4</a><a href="media/AfterMidnight-Demo.vtt" download>Download English captions</a><a href="./?case=H20&amp;seed=42">Inspect recorded case H20</a></div>
+<small>Offline stock synthesized narration with Piper; no music. The public site is read-only, not hosted inference. Synthetic data; not real transit advice.</small>
+</main>
+</body>
+</html>

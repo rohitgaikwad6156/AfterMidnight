@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.124
+It is twelve 31 A M. A rider needs a wheelchair-accessible shuttle from Town Station to North Gate.
+
+2
+00:00:08.125 --> 00:00:15.791
+The rider has 45 minutes. The date on the clock has changed. The timetable's service day has not.
+
+3
+00:00:15.792 --> 00:00:21.624
+The baseline reports no service. But watch what happens when we follow its tool call.
+
+4
+00:00:21.625 --> 00:00:27.374
+In Sentry, the trace shows two model calls and one successful timetable lookup.
+
+5
+00:00:27.375 --> 00:00:31.832
+The parsed question is right. The tool searched only Sunday.
+
+6
+00:00:31.833 --> 00:00:35.124
+The previous service day never entered its search.
+
+7
+00:00:35.125 --> 00:00:41.416
+The timetable stores this overnight trip under Saturday, even though the rider boards on Sunday.
+
+8
+00:00:41.417 --> 00:00:47.041
+The fix expands service dates and converts departures to civil time before filtering.
+
+9
+00:00:47.042 --> 00:00:53.291
+Now the tool finds an accessible departure at one 10 A M, just 39 minutes away.
+
+10
+00:00:53.292 --> 00:01:00.832
+Both versions used the same local Qwen model and seed. No model upgrade accounts for this result.
+
+11
+00:01:00.833 --> 00:01:08.166
+Sentry captured actual agent and tool executions. Only the forty-eight holdout runs are scored below.
+
+12
+00:01:08.167 --> 00:01:17.582
+Across 24 matched questions, exact answers rose from 11 to 19. That's 33.3 percentage points.
+
+13
+00:01:17.583 --> 00:01:23.499
+Failed tasks fell from 13 to 5. But runtime errors rose from 1 to 2.
+
+14
+00:01:23.500 --> 00:01:33.041
+Total measured tokens changed by 7.3 percent. Median latency moved from 1.56 to 1.60 seconds.
+
+15
+00:01:33.042 --> 00:01:38.499
+All token counts came from the local model runtime. These are not estimates.
+
+16
+00:01:38.500 --> 00:01:45.332
+Explore a recorded case, compare both versions, then run the frozen benchmark yourself.
+
+17
+00:01:45.333 --> 00:01:53.166
+The timetable is synthetic. This is an evaluation of an agent's reasoning and tools, not a real transit service.

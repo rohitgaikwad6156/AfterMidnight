@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1320">
+  <meta name="description" content="AfterMidnight compares two local shuttle agents across the midnight service-day boundary.">
+  <title>AfterMidnight | Meet the last shuttle</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="shell header">
+    <a class="brand" href="#main" aria-label="AfterMidnight home">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M13 31h18M9 17h26M13 34v3m18-3v3M13 24h2m14 0h2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"/><rect x="8" y="10" width="28" height="23" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M33 4v7M29.5 7.5h7" stroke="#f2c66d" stroke-linecap="round" stroke-width="1.8"/></svg></span>
+      <span>After<span class="brand-accent">Midnight</span><small>THE LAST SHUTTLE, FOUND.</small></span>
+    </a>
+    <div class="head-end">
+      <span class="badge"><i></i>Synthetic campus</span>
+      <span id="serverState" class="badge badge-offline">Checking local server…</span>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-text">
+        <span class="eyebrow">A SENTRY AGENT TRACING EXPERIMENT <span aria-hidden="true">/</span> DEV CHALLENGE</span>
+        <h1 id="heroTitle">Midnight is not<br>the end of the <span>route.</span></h1>
+        <p>A late-night campus shuttle agent can miss a departure when its timetable uses yesterday's service date. Compare two implementations, inspect their evidence, and explore the measured results.</p>
+        <div class="hero-tags"><span>Local model</span><span>Matched tests</span><span>Accessibility-aware</span></div>
+      </div>
+      <div class="schematic" aria-label="Conceptual timetable: a service may continue past civil midnight">
+        <div class="map-head"><span class="map-dot"></span> SERVICE-DAY BOUNDARY<span class="mini">CONCEPTUAL DIAGRAM</span></div>
+        <div class="track-labels"><div><span>Previous service day</span><strong>23:xx</strong></div><div><span>Next civil date</span><strong>00:xx</strong></div></div>
+        <div class="track" aria-hidden="true"><span class="station start"></span><span class="line"></span><span class="boundary"></span><span class="station end"></span><span class="bus"><svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="20" fill="none" stroke="currentColor" rx="5" stroke-width="2"/><path d="M5 12h22M11 20h.2M21 20h.2M11 25v3m10-3v3" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"/></svg></span></div>
+        <div class="track-footer"><span>GTFS: 23:xx</span><span>GTFS: 24:xx</span></div>
+        <p>GTFS can encode after-midnight trips on the preceding service date. This diagram explains the concept; it is not a measured run.</p>
+      </div>
+    </section>
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">01 / COMPARE</div>
+        <h2>One question. Two paths.</h2>
+      </div>
+      <div class="segmented" role="group" aria-label="Demo mode">
+        <button id="replayMode" type="button" aria-pressed="true">Recorded replay</button>
+        <button id="liveMode" type="button" aria-pressed="false">Live local run</button>
+      </div>
+    </div>
+    <div class="mode-panel panel" id="replayPanel">
+      <div class="mode-copy">
+        <strong>Explore measured cases</strong>
+        <p>Read actual matched benchmark results. Replay does not invoke a model or send telemetry.</p>
+      </div>
+      <label class="field" for="caseSelect"><span>Benchmark case and seed</span><select id="caseSelect" disabled><option>Waiting for recorded results</option></select></label>
+      <button class="button secondary" id="reload" type="button">Refresh results</button>
+    </div>
+    <form class="mode-panel panel live-panel" id="livePanel" hidden>
+      <div class="mode-copy">
+        <strong>Run both implementations</strong>
+        <p>Local-only model calls. Same question and model, sequentially. Use only synthetic campus data; prompts may be traced to your configured Sentry project.</p>
+      </div>
+      <label class="field" for="query"><span>Question</span><textarea id="query" name="question" rows="3" maxlength="700" placeholder="Include both stops, an exact local date and time, earliest or last departure, a wait window, and wheelchair access requirements."></textarea></label>
+      <div class="action-row"><button type="submit" id="runButton" class="button primary" disabled>Run comparison <span aria-hidden="true">→</span></button><button class="button secondary" id="useCase" type="button" disabled>Use selected recorded case</button></div>
+    </form>
+    <p id="notice" class="notice" role="status" aria-live="polite">Looking for a completed benchmark report…</p>
+
+    <section id="comparison" aria-label="Matched result comparison">
+      <div id="caseHeading" class="case-heading">
+        <div><span class="eyebrow" id="caseMeta">RECORDED EVALUATION</span><h3 id="questionText">No measured case loaded yet.</h3></div>
+        <div id="expectedText" class="expected">Expected answer: not available</div>
+      </div>
+      <div class="compare-grid">
+        <article class="result-card baseline">
+          <header class="card-top"><span class="variant-dot"></span><span>BASELINE</span><span class="version">V1</span></header>
+          <h3>Calendar-day lookup</h3>
+          <p class="variant-desc">The initial implementation of the timetable search.</p>
+          <div id="baselineResult" class="result-body"><div class="empty"><span class="empty-icon">—</span><strong>Awaiting result</strong><small>Real agent output will appear here.</small></div></div>
+        </article>
+        <article class="result-card fixed">
+          <header class="card-top"><span class="variant-dot"></span><span>IMPROVED</span><span class="version">V2</span></header>
+          <h3>Service-day-aware lookup</h3>
+          <p class="variant-desc">The revised lookup considers timetable service-day semantics.</p>
+          <div id="fixedResult" class="result-body"><div class="empty"><span class="empty-icon">—</span><strong>Awaiting result</strong><small>Real agent output will appear here.</small></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="benchmark" aria-labelledby="benchTitle">
+      <div class="section-head">
+        <div><div class="eyebrow">02 / EVIDENCE</div><h2 id="benchTitle">Matched benchmark</h2></div>
+        <span id="modelLabel" class="subtle">No recorded model yet</span>
+      </div>
+      <p class="section-copy">Correctness uses independently labeled synthetic test cases. Run errors are kept separate from wrong answers. Token usage is measured from model responses; missing usage is not estimated.</p>
+      <div id="metricGrid" class="metric-grid"><div class="metric-empty panel"><strong>No measured data yet</strong><p>Aggregate results will populate only after a report has been generated and exported.</p></div></div>
+      <div class="panel detail-panel">
+        <div class="details-head"><div><h3>Paired outcomes</h3><p id="pairCaption">Cases are paired by fixture and seed.</p></div><span class="subtle" id="dataVersion">Report not loaded</span></div>
+        <div class="paired-grid" id="pairedGrid">
+          <div><span>Both correct</span><strong>—</strong></div><div><span>Only baseline</span><strong>—</strong></div><div><span>Only improved</span><strong>—</strong></div><div><span>Both incorrect</span><strong>—</strong></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Individual case-level model run results</caption>
+            <thead><tr><th scope="col">Case</th><th scope="col">Seed</th><th scope="col">Variant</th><th scope="col">Correct?</th><th scope="col">Outcome</th><th scope="col">Tokens</th><th scope="col">Wall time</th></tr></thead>
+            <tbody id="tableRows"><tr><td colspan="7" class="muted">Awaiting a real benchmark report.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="explain-grid">
+      <article class="panel explain-card"><span class="eyebrow">03 / REPRODUCIBILITY</span><h2>How to reproduce</h2><p>The repository contains the local inference runner, synthetic timetable, matched evaluation and report exporter. Use the documented commands to reproduce locally. Recorded replay is explicitly separate from live execution.</p><code>python web/serve.py</code></article>
+      <article class="panel explain-card"><span class="eyebrow">04 / OBSERVABILITY</span><h2>Proof in the trace</h2><p>Actual Sentry model and tool spans are the source evidence for the debugging story. The article and demo must use the original sanitized dashboard captures, not reconstructed Sentry screenshots.</p><code>Agent → Model → Tool → Model</code></article>
+    </section>
+  </main>
+  <footer class="shell footer"><span>AfterMidnight · Sentry Agent Tracing Challenge</span><span>Demonstration only · Fictional timetable · Not a real travel planner</span></footer>
+</body>
+</html>
+
+

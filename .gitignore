@@ -1,0 +1,63 @@
+# Private runtime/account material (never publish)
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.pfx
+*.p12
+*.token
+*.secret
+*sentry-dsn*
+*credentials*
+secrets/
+private/
+runtime/
+vendor/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Internal benchmarks, trace payloads, machine-local artifacts
+/reports/
+/evidence/
+/media/web-qa/
+/media/private/
+/media/edit/
+/media/*.json
+/media/*.png
+/media/*.jpg
+/media/*.mp4
+/media/*.wav
+/media/*.srt
+/web/ARTICLE_DRAFT.md
+/dist/
+/logs/
+*.log
+*.tmp
+*.jsonl
+*.zip
+*.gguf
+*.onnx
+*.safetensors
+*.ckpt
+*.bin
+*.partial
+*.exe
+*.dll
+
+# Static sanitized replay is explicitly reviewed and staged separately.
+# web/results.json is intentionally NOT ignored.
+
+# Explicitly reviewed final demonstration files (no other media exports)
+!/media/AfterMidnight-Demo.mp4
+!/media/AfterMidnight-Demo.srt
+!/media/AfterMidnight-Demo.qa.json

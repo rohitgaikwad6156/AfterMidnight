@@ -1,0 +1,2 @@
+# Preserve exact staged bytes across platforms for the frozen benchmark hashes.
+* -text

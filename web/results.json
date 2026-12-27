@@ -1,0 +1,5211 @@
+{
+  "schema_version": 1,
+  "run_id": "20261227T095313Z-4f8bceb9",
+  "created_at": "2026-12-27T09:53:13.513945+00:00",
+  "dataset_sha256": "89ca92b405101850e832db088fc008f17dfdf172726fdb011247083f9a816682",
+  "fixture_sha256": "26c129c5f3b6fd02df988c504de05ce60a0ee8852f009e890f94a4e388751f18",
+  "model": "qwen3:1.7b",
+  "complete": true,
+  "synthetic_data": true,
+  "completed_runs": 48,
+  "planned_runs": 48,
+  "seeds": [
+    42
+  ],
+  "summary": {
+    "baseline": {
+      "runs": 24,
+      "correct": 11,
+      "accuracy": 0.4583333333333333,
+      "incorrect": 13,
+      "error_runs": 1,
+      "error_rate": 0.041666666666666664,
+      "semantic_error_runs": 12,
+      "input_tokens": 14032,
+      "output_tokens": 2370,
+      "total_tokens": 16402,
+      "median_total_tokens": 697.0,
+      "usage_coverage": 24,
+      "usage_coverage_rate": 1.0,
+      "p50_wall_ms": 1562.318,
+      "p95_wall_ms": 1686.725,
+      "total_model_calls": 48,
+      "total_tool_calls": 24,
+      "trace_id_coverage": 24
+    },
+    "fixed": {
+      "runs": 24,
+      "correct": 19,
+      "accuracy": 0.7916666666666666,
+      "incorrect": 5,
+      "error_runs": 2,
+      "error_rate": 0.08333333333333333,
+      "semantic_error_runs": 3,
+      "input_tokens": 15219,
+      "output_tokens": 2384,
+      "total_tokens": 17603,
+      "median_total_tokens": 736.5,
+      "usage_coverage": 24,
+      "usage_coverage_rate": 1.0,
+      "p50_wall_ms": 1597.07,
+      "p95_wall_ms": 1676.348,
+      "total_model_calls": 48,
+      "total_tool_calls": 24,
+      "trace_id_coverage": 24
+    },
+    "paired": {
+      "pairs": 24,
+      "baseline_only_correct": 1,
+      "fixed_only_correct": 9,
+      "both_correct": 10,
+      "both_incorrect": 4,
+      "median_latency_delta_ms": 39.487499999999955,
+      "pairs_with_token_counts": 24,
+      "median_token_delta": 77.5
+    }
+  },
+  "rows": [
+    {
+      "case_id": "H23",
+      "stratum": "ordinary_controls",
+      "question": "On 2026-12-25 at 18:00 IST, find the earliest direct shuttle departure from Campus Library to North Gate within 60 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 1,
+      "model": "qwen3:1.7b",
+      "status": "no_service",
+      "trip_id": null,
+      "departure": null,
+      "explanation": "No eligible direct departure found in the requested time window.",
+      "wall_ms": 2056.059,
+      "agent_wall_ms": 1778.063,
+      "input_tokens": 519,
+      "output_tokens": 94,
+      "total_tokens": 613,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "no_service",
+        "trip_id": null,
+        "departure": null
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "North Gate",
+          "date": "2026-12-25",
+          "time": "18:00",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 60
+        },
+        "searched_service_dates": [
+          "2026-12-25"
+        ],
+        "candidates": [],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 0,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 0,
+          "not_accessible": 0
+        },
+        "selected": null,
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 82,
+            "total_duration_ns": 1491777100,
+            "load_duration_ns": 5896000,
+            "prompt_eval_duration_ns": 182930000,
+            "eval_duration_ns": 1171429000,
+            "done_reason": "stop",
+            "wall_ms": 1519.235,
+            "prompt_eval_cached_count": 189
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 280,
+            "eval_count": 12,
+            "total_duration_ns": 246340800,
+            "load_duration_ns": 4825300,
+            "prompt_eval_duration_ns": 48427000,
+            "eval_duration_ns": 153555000,
+            "done_reason": "stop",
+            "wall_ms": 249.268,
+            "prompt_eval_cached_count": 144
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.72
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H23",
+      "stratum": "ordinary_controls",
+      "question": "On 2026-12-25 at 18:00 IST, find the earliest direct shuttle departure from Campus Library to North Gate within 60 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 2,
+      "model": "qwen3:1.7b",
+      "status": "no_service",
+      "trip_id": null,
+      "departure": null,
+      "explanation": "No eligible direct departure found in the requested time window.",
+      "wall_ms": 1433.596,
+      "agent_wall_ms": 1433.392,
+      "input_tokens": 519,
+      "output_tokens": 94,
+      "total_tokens": 613,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "no_service",
+        "trip_id": null,
+        "departure": null
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "North Gate",
+          "date": "2026-12-25",
+          "time": "18:00",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 60
+        },
+        "searched_service_dates": [
+          "2026-12-24",
+          "2026-12-25"
+        ],
+        "candidates": [],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 0,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 0,
+          "not_accessible": 0
+        },
+        "selected": null,
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 82,
+            "total_duration_ns": 1221984900,
+            "load_duration_ns": 6640900,
+            "prompt_eval_duration_ns": 15487000,
+            "eval_duration_ns": 1171570000,
+            "done_reason": "stop",
+            "wall_ms": 1228.806,
+            "prompt_eval_cached_count": 238
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 280,
+            "eval_count": 12,
+            "total_duration_ns": 200820300,
+            "load_duration_ns": 5886100,
+            "prompt_eval_duration_ns": 13514000,
+            "eval_duration_ns": 150257000,
+            "done_reason": "stop",
+            "wall_ms": 202.413,
+            "prompt_eval_cached_count": 279
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.951
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H19",
+      "stratum": "accessibility",
+      "question": "On 2026-12-27 at 01:40 IST, find the earliest direct shuttle departure from Dorm Village to Campus Library within 15 minutes (inclusive). Wheelchair accessibility is required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 3,
+      "model": "qwen3:1.7b",
+      "status": "no_service",
+      "trip_id": null,
+      "departure": null,
+      "explanation": "No eligible direct departure found in the requested time window.",
+      "wall_ms": 1498.096,
+      "agent_wall_ms": 1497.95,
+      "input_tokens": 518,
+      "output_tokens": 95,
+      "total_tokens": 613,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": false,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "unknown_accessibility",
+        "trip_id": null,
+        "departure": null
+      },
+      "evidence": {
+        "query": {
+          "origin": "Dorm Village",
+          "destination": "Campus Library",
+          "date": "2026-12-27",
+          "time": "01:40",
+          "wheelchair_required": true,
+          "mode": "earliest",
+          "max_wait_minutes": 15
+        },
+        "searched_service_dates": [
+          "2026-12-27"
+        ],
+        "candidates": [],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 12,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 12,
+          "not_accessible": 0
+        },
+        "selected": null,
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 238,
+            "eval_count": 83,
+            "total_duration_ns": 1245778000,
+            "load_duration_ns": 8313800,
+            "prompt_eval_duration_ns": 25049000,
+            "eval_duration_ns": 1180810000,
+            "done_reason": "stop",
+            "wall_ms": 1252.22,
+            "prompt_eval_cached_count": 189
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 280,
+            "eval_count": 12,
+            "total_duration_ns": 239961700,
+            "load_duration_ns": 4773400,
+            "prompt_eval_duration_ns": 45768000,
+            "eval_duration_ns": 158016000,
+            "done_reason": "stop",
+            "wall_ms": 244.136,
+            "prompt_eval_cached_count": 144
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.736
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H19",
+      "stratum": "accessibility",
+      "question": "On 2026-12-27 at 01:40 IST, find the earliest direct shuttle departure from Dorm Village to Campus Library within 15 minutes (inclusive). Wheelchair accessibility is required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 4,
+      "model": "qwen3:1.7b",
+      "status": "error",
+      "trip_id": null,
+      "departure": null,
+      "explanation": "A recorded operational or model error occurred.",
+      "wall_ms": 13541.855,
+      "agent_wall_ms": 13541.662,
+      "input_tokens": 518,
+      "output_tokens": 95,
+      "total_tokens": 613,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": "AgentError",
+      "correct": false,
+      "runtime_error": true,
+      "variant": "fixed",
+      "expected": {
+        "status": "unknown_accessibility",
+        "trip_id": null,
+        "departure": null
+      },
+      "evidence": {
+        "query": {
+          "origin": "Dorm Village",
+          "destination": "Campus Library",
+          "date": "2026-12-27",
+          "time": "01:40",
+          "wheelchair_required": true,
+          "mode": "earliest",
+          "max_wait_minutes": 15
+        },
+        "searched_service_dates": [
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "candidates": [],
+        "unknown_accessibility_count": 1,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 24,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 23,
+          "not_accessible": 0
+        },
+        "selected": null,
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 238,
+            "eval_count": 83,
+            "total_duration_ns": 1237302700,
+            "load_duration_ns": 6086200,
+            "prompt_eval_duration_ns": 15525000,
+            "eval_duration_ns": 1184056000,
+            "done_reason": "stop",
+            "wall_ms": 1240.498,
+            "prompt_eval_cached_count": 237
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 280,
+            "eval_count": 12,
+            "total_duration_ns": 12275350900,
+            "load_duration_ns": 5990800,
+            "prompt_eval_duration_ns": 12080606000,
+            "eval_duration_ns": 157663000,
+            "done_reason": "stop",
+            "wall_ms": 12299.323,
+            "prompt_eval_cached_count": 268
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.837
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H10",
+      "stratum": "cross_midnight",
+      "question": "On 2026-12-26 at 23:56 IST, find the latest direct shuttle departure from North Gate to Town Station within 20 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 5,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_NT_2405",
+      "departure": "2026-12-27T00:05",
+      "explanation": "SAT_NT_2405 departs 2026-12-27T00:05 IST and arrives 2026-12-27T00:35 IST. Schedule service date 2026-12-26; recorded departure 24:05; wheelchair yes.",
+      "wall_ms": 1631.965,
+      "agent_wall_ms": 1631.827,
+      "input_tokens": 673,
+      "output_tokens": 98,
+      "total_tokens": 771,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": false,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "SUN_NT_0010",
+        "departure": "2026-12-27T00:10"
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-26",
+          "time": "23:56",
+          "wheelchair_required": false,
+          "mode": "last",
+          "max_wait_minutes": 20
+        },
+        "searched_service_dates": [
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_NT_2405",
+            "departure": "2026-12-27T00:05",
+            "arrival": "2026-12-27T00:35",
+            "service_date": "2026-12-26",
+            "service_departure": "24:05",
+            "wheelchair": "yes"
+          },
+          {
+            "trip_id": "SUN_NT_0010",
+            "departure": "2026-12-27T00:10",
+            "arrival": "2026-12-27T00:40",
+            "service_date": "2026-12-27",
+            "service_departure": "00:10",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 159,
+          "route_match": 42,
+          "inactive_service": 2,
+          "cancelled": 0,
+          "outside_window": 38,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_NT_2405",
+          "departure": "2026-12-27T00:05",
+          "arrival": "2026-12-27T00:35",
+          "service_date": "2026-12-26",
+          "service_departure": "24:05",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 81,
+            "total_duration_ns": 1247386800,
+            "load_duration_ns": 7393500,
+            "prompt_eval_duration_ns": 24261000,
+            "eval_duration_ns": 1186154000,
+            "done_reason": "stop",
+            "wall_ms": 1253.799,
+            "prompt_eval_cached_count": 189
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 434,
+            "eval_count": 17,
+            "total_duration_ns": 366997400,
+            "load_duration_ns": 7819400,
+            "prompt_eval_duration_ns": 80219000,
+            "eval_duration_ns": 249034000,
+            "done_reason": "stop",
+            "wall_ms": 375.783,
+            "prompt_eval_cached_count": 144
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.207
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H10",
+      "stratum": "cross_midnight",
+      "question": "On 2026-12-26 at 23:56 IST, find the latest direct shuttle departure from North Gate to Town Station within 20 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 6,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_NT_2405",
+      "departure": "2026-12-27T00:05",
+      "explanation": "SAT_NT_2405 departs 2026-12-27T00:05 IST and arrives 2026-12-27T00:35 IST. Schedule service date 2026-12-26; recorded departure 24:05; wheelchair yes.",
+      "wall_ms": 1562.597,
+      "agent_wall_ms": 1562.463,
+      "input_tokens": 594,
+      "output_tokens": 98,
+      "total_tokens": 692,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": false,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "SUN_NT_0010",
+        "departure": "2026-12-27T00:10"
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-26",
+          "time": "23:56",
+          "wheelchair_required": false,
+          "mode": "last",
+          "max_wait_minutes": 20
+        },
+        "searched_service_dates": [
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_NT_2405",
+            "departure": "2026-12-27T00:05",
+            "arrival": "2026-12-27T00:35",
+            "service_date": "2026-12-26",
+            "service_departure": "24:05",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 14,
+          "inactive_service": 2,
+          "cancelled": 0,
+          "outside_window": 11,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_NT_2405",
+          "departure": "2026-12-27T00:05",
+          "arrival": "2026-12-27T00:35",
+          "service_date": "2026-12-26",
+          "service_departure": "24:05",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 81,
+            "total_duration_ns": 1242458800,
+            "load_duration_ns": 6919900,
+            "prompt_eval_duration_ns": 15811000,
+            "eval_duration_ns": 1185865000,
+            "done_reason": "stop",
+            "wall_ms": 1249.215,
+            "prompt_eval_cached_count": 238
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 355,
+            "eval_count": 17,
+            "total_duration_ns": 303758900,
+            "load_duration_ns": 7168500,
+            "prompt_eval_duration_ns": 20221000,
+            "eval_duration_ns": 242970000,
+            "done_reason": "stop",
+            "wall_ms": 310.794,
+            "prompt_eval_cached_count": 336
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.363
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H13",
+      "stratum": "exceptions_cancellation",
+      "question": "On 2026-12-25 at 08:00 IST, find the earliest direct shuttle departure from North Gate to Town Station within 120 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 7,
+      "model": "qwen3:1.7b",
+      "status": "no_service",
+      "trip_id": null,
+      "departure": null,
+      "explanation": "No eligible direct departure found in the requested time window.",
+      "wall_ms": 1514.083,
+      "agent_wall_ms": 1513.874,
+      "input_tokens": 521,
+      "output_tokens": 94,
+      "total_tokens": 615,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "no_service",
+        "trip_id": null,
+        "departure": null
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-25",
+          "time": "08:00",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-25"
+        ],
+        "candidates": [],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 14,
+          "inactive_service": 1,
+          "cancelled": 0,
+          "outside_window": 13,
+          "not_accessible": 0
+        },
+        "selected": null,
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 240,
+            "eval_count": 82,
+            "total_duration_ns": 1239552100,
+            "load_duration_ns": 7199100,
+            "prompt_eval_duration_ns": 25133000,
+            "eval_duration_ns": 1177180000,
+            "done_reason": "stop",
+            "wall_ms": 1258.307,
+            "prompt_eval_cached_count": 189
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 281,
+            "eval_count": 12,
+            "total_duration_ns": 234932000,
+            "load_duration_ns": 4767900,
+            "prompt_eval_duration_ns": 45375000,
+            "eval_duration_ns": 152679000,
+            "done_reason": "stop",
+            "wall_ms": 253.782,
+            "prompt_eval_cached_count": 144
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.71
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H13",
+      "stratum": "exceptions_cancellation",
+      "question": "On 2026-12-25 at 08:00 IST, find the earliest direct shuttle departure from North Gate to Town Station within 120 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 8,
+      "model": "qwen3:1.7b",
+      "status": "no_service",
+      "trip_id": null,
+      "departure": null,
+      "explanation": "No eligible direct departure found in the requested time window.",
+      "wall_ms": 1445.299,
+      "agent_wall_ms": 1445.107,
+      "input_tokens": 521,
+      "output_tokens": 94,
+      "total_tokens": 615,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "no_service",
+        "trip_id": null,
+        "departure": null
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-25",
+          "time": "08:00",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-24",
+          "2026-12-25"
+        ],
+        "candidates": [],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 28,
+          "inactive_service": 1,
+          "cancelled": 0,
+          "outside_window": 27,
+          "not_accessible": 0
+        },
+        "selected": null,
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 240,
+            "eval_count": 82,
+            "total_duration_ns": 1216842200,
+            "load_duration_ns": 4798200,
+            "prompt_eval_duration_ns": 15355000,
+            "eval_duration_ns": 1165427000,
+            "done_reason": "stop",
+            "wall_ms": 1223.193,
+            "prompt_eval_cached_count": 239
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 281,
+            "eval_count": 12,
+            "total_duration_ns": 198131100,
+            "load_duration_ns": 5310500,
+            "prompt_eval_duration_ns": 14034000,
+            "eval_duration_ns": 149965000,
+            "done_reason": "stop",
+            "wall_ms": 219.681,
+            "prompt_eval_cached_count": 280
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.051
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H02",
+      "stratum": "prior_service_day",
+      "question": "On 2026-12-28 at 00:04 IST, find the earliest direct shuttle departure from North Gate to Town Station within 120 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 9,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "WEEKDAY_NT_0030",
+      "departure": "2026-12-28T00:30",
+      "explanation": "WEEKDAY_NT_0030 departs 2026-12-28T00:30 IST and arrives 2026-12-28T01:00 IST. Schedule service date 2026-12-28; recorded departure 00:30; wheelchair yes.",
+      "wall_ms": 1686.725,
+      "agent_wall_ms": 1686.582,
+      "input_tokens": 601,
+      "output_tokens": 102,
+      "total_tokens": 703,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": false,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "SUN_NT_2415",
+        "departure": "2026-12-28T00:15"
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-28",
+          "time": "00:04",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-28"
+        ],
+        "candidates": [
+          {
+            "trip_id": "WEEKDAY_NT_0030",
+            "departure": "2026-12-28T00:30",
+            "arrival": "2026-12-28T01:00",
+            "service_date": "2026-12-28",
+            "service_departure": "00:30",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 14,
+          "inactive_service": 3,
+          "cancelled": 0,
+          "outside_window": 10,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "WEEKDAY_NT_0030",
+          "departure": "2026-12-28T00:30",
+          "arrival": "2026-12-28T01:00",
+          "service_date": "2026-12-28",
+          "service_departure": "00:30",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 240,
+            "eval_count": 83,
+            "total_duration_ns": 1282174400,
+            "load_duration_ns": 4940100,
+            "prompt_eval_duration_ns": 24697000,
+            "eval_duration_ns": 1218935000,
+            "done_reason": "stop",
+            "wall_ms": 1287.712,
+            "prompt_eval_cached_count": 189
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 361,
+            "eval_count": 19,
+            "total_duration_ns": 365279400,
+            "load_duration_ns": 4848400,
+            "prompt_eval_duration_ns": 57120000,
+            "eval_duration_ns": 271167000,
+            "done_reason": "stop",
+            "wall_ms": 397.317,
+            "prompt_eval_cached_count": 144
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.757
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H02",
+      "stratum": "prior_service_day",
+      "question": "On 2026-12-28 at 00:04 IST, find the earliest direct shuttle departure from North Gate to Town Station within 120 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 10,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SUN_NT_2415",
+      "departure": "2026-12-28T00:15",
+      "explanation": "SUN_NT_2415 departs 2026-12-28T00:15 IST and arrives 2026-12-28T00:45 IST. Schedule service date 2026-12-27; recorded departure 24:15; wheelchair yes.",
+      "wall_ms": 1604.591,
+      "agent_wall_ms": 1604.425,
+      "input_tokens": 680,
+      "output_tokens": 101,
+      "total_tokens": 781,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "SUN_NT_2415",
+        "departure": "2026-12-28T00:15"
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-28",
+          "time": "00:04",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-27",
+          "2026-12-28"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SUN_NT_2415",
+            "departure": "2026-12-28T00:15",
+            "arrival": "2026-12-28T00:45",
+            "service_date": "2026-12-27",
+            "service_departure": "24:15",
+            "wheelchair": "yes"
+          },
+          {
+            "trip_id": "WEEKDAY_NT_0030",
+            "departure": "2026-12-28T00:30",
+            "arrival": "2026-12-28T01:00",
+            "service_date": "2026-12-28",
+            "service_departure": "00:30",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 28,
+          "inactive_service": 5,
+          "cancelled": 0,
+          "outside_window": 21,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SUN_NT_2415",
+          "departure": "2026-12-28T00:15",
+          "arrival": "2026-12-28T00:45",
+          "service_date": "2026-12-27",
+          "service_departure": "24:15",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 240,
+            "eval_count": 83,
+            "total_duration_ns": 1253189000,
+            "load_duration_ns": 6302800,
+            "prompt_eval_duration_ns": 15777000,
+            "eval_duration_ns": 1198625000,
+            "done_reason": "stop",
+            "wall_ms": 1256.021,
+            "prompt_eval_cached_count": 239
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 440,
+            "eval_count": 18,
+            "total_duration_ns": 343618300,
+            "load_duration_ns": 5916800,
+            "prompt_eval_duration_ns": 50603000,
+            "eval_duration_ns": 252315000,
+            "done_reason": "stop",
+            "wall_ms": 346.524,
+            "prompt_eval_cached_count": 266
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.795
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H12",
+      "stratum": "cross_midnight",
+      "question": "On 2026-12-27 at 23:55 IST, find the earliest direct shuttle departure from Town Station to North Gate within 40 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 11,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "WEEKDAY_TN_0015",
+      "departure": "2026-12-28T00:15",
+      "explanation": "WEEKDAY_TN_0015 departs 2026-12-28T00:15 IST and arrives 2026-12-28T00:45 IST. Schedule service date 2026-12-28; recorded departure 00:15; wheelchair unknown.",
+      "wall_ms": 1624.168,
+      "agent_wall_ms": 1623.976,
+      "input_tokens": 599,
+      "output_tokens": 101,
+      "total_tokens": 700,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "WEEKDAY_TN_0015",
+        "departure": "2026-12-28T00:15"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Town Station",
+          "destination": "North Gate",
+          "date": "2026-12-27",
+          "time": "23:55",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 40
+        },
+        "searched_service_dates": [
+          "2026-12-26",
+          "2026-12-27",
+          "2026-12-28"
+        ],
+        "candidates": [
+          {
+            "trip_id": "WEEKDAY_TN_0015",
+            "departure": "2026-12-28T00:15",
+            "arrival": "2026-12-28T00:45",
+            "service_date": "2026-12-28",
+            "service_departure": "00:15",
+            "wheelchair": "unknown"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 159,
+          "route_match": 33,
+          "inactive_service": 2,
+          "cancelled": 0,
+          "outside_window": 30,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "WEEKDAY_TN_0015",
+          "departure": "2026-12-28T00:15",
+          "arrival": "2026-12-28T00:45",
+          "service_date": "2026-12-28",
+          "service_departure": "00:15",
+          "wheelchair": "unknown"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 81,
+            "total_duration_ns": 1222754500,
+            "load_duration_ns": 6088700,
+            "prompt_eval_duration_ns": 24823000,
+            "eval_duration_ns": 1155345000,
+            "done_reason": "stop",
+            "wall_ms": 1226.886,
+            "prompt_eval_cached_count": 189
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 360,
+            "eval_count": 20,
+            "total_duration_ns": 386579200,
+            "load_duration_ns": 5460400,
+            "prompt_eval_duration_ns": 57236000,
+            "eval_duration_ns": 288035000,
+            "done_reason": "stop",
+            "wall_ms": 393.438,
+            "prompt_eval_cached_count": 144
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 2.141
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H12",
+      "stratum": "cross_midnight",
+      "question": "On 2026-12-27 at 23:55 IST, find the earliest direct shuttle departure from Town Station to North Gate within 40 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 12,
+      "model": "qwen3:1.7b",
+      "status": "no_service",
+      "trip_id": null,
+      "departure": null,
+      "explanation": "No eligible direct departure found in the requested time window.",
+      "wall_ms": 1436.365,
+      "agent_wall_ms": 1436.233,
+      "input_tokens": 518,
+      "output_tokens": 93,
+      "total_tokens": 611,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": false,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "WEEKDAY_TN_0015",
+        "departure": "2026-12-28T00:15"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Town Station",
+          "destination": "North Gate",
+          "date": "2026-12-27",
+          "time": "23:55",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 40
+        },
+        "searched_service_dates": [
+          "2026-12-27"
+        ],
+        "candidates": [],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 11,
+          "inactive_service": 1,
+          "cancelled": 0,
+          "outside_window": 10,
+          "not_accessible": 0
+        },
+        "selected": null,
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 81,
+            "total_duration_ns": 1214323900,
+            "load_duration_ns": 5598700,
+            "prompt_eval_duration_ns": 16225000,
+            "eval_duration_ns": 1158635000,
+            "done_reason": "stop",
+            "wall_ms": 1216.583,
+            "prompt_eval_cached_count": 238
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 279,
+            "eval_count": 12,
+            "total_duration_ns": 215066000,
+            "load_duration_ns": 6106400,
+            "prompt_eval_duration_ns": 20556000,
+            "eval_duration_ns": 151942000,
+            "done_reason": "stop",
+            "wall_ms": 218.016,
+            "prompt_eval_cached_count": 260
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.723
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H21",
+      "stratum": "ordinary_controls",
+      "question": "On 2026-12-28 at 08:30 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 60 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 13,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "WEEKDAY_LD_0900",
+      "departure": "2026-12-28T09:00",
+      "explanation": "WEEKDAY_LD_0900 departs 2026-12-28T09:00 IST and arrives 2026-12-28T09:20 IST. Schedule service date 2026-12-28; recorded departure 09:00; wheelchair yes.",
+      "wall_ms": 1633.752,
+      "agent_wall_ms": 1633.565,
+      "input_tokens": 600,
+      "output_tokens": 102,
+      "total_tokens": 702,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "WEEKDAY_LD_0900",
+        "departure": "2026-12-28T09:00"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-28",
+          "time": "08:30",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 60
+        },
+        "searched_service_dates": [
+          "2026-12-27",
+          "2026-12-28"
+        ],
+        "candidates": [
+          {
+            "trip_id": "WEEKDAY_LD_0900",
+            "departure": "2026-12-28T09:00",
+            "arrival": "2026-12-28T09:20",
+            "service_date": "2026-12-28",
+            "service_departure": "09:00",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 32,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 31,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "WEEKDAY_LD_0900",
+          "departure": "2026-12-28T09:00",
+          "arrival": "2026-12-28T09:20",
+          "service_date": "2026-12-28",
+          "service_departure": "09:00",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 83,
+            "total_duration_ns": 1251621400,
+            "load_duration_ns": 6021400,
+            "prompt_eval_duration_ns": 25603000,
+            "eval_duration_ns": 1188879000,
+            "done_reason": "stop",
+            "wall_ms": 1257.868,
+            "prompt_eval_cached_count": 189
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 361,
+            "eval_count": 19,
+            "total_duration_ns": 371634300,
+            "load_duration_ns": 5433500,
+            "prompt_eval_duration_ns": 57372000,
+            "eval_duration_ns": 276673000,
+            "done_reason": "stop",
+            "wall_ms": 373.713,
+            "prompt_eval_cached_count": 144
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.907
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H21",
+      "stratum": "ordinary_controls",
+      "question": "On 2026-12-28 at 08:30 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 60 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 14,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "WEEKDAY_LD_0900",
+      "departure": "2026-12-28T09:00",
+      "explanation": "WEEKDAY_LD_0900 departs 2026-12-28T09:00 IST and arrives 2026-12-28T09:20 IST. Schedule service date 2026-12-28; recorded departure 09:00; wheelchair yes.",
+      "wall_ms": 1569.685,
+      "agent_wall_ms": 1569.486,
+      "input_tokens": 600,
+      "output_tokens": 102,
+      "total_tokens": 702,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "WEEKDAY_LD_0900",
+        "departure": "2026-12-28T09:00"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-28",
+          "time": "08:30",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 60
+        },
+        "searched_service_dates": [
+          "2026-12-28"
+        ],
+        "candidates": [
+          {
+            "trip_id": "WEEKDAY_LD_0900",
+            "departure": "2026-12-28T09:00",
+            "arrival": "2026-12-28T09:20",
+            "service_date": "2026-12-28",
+            "service_departure": "09:00",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 16,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 15,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "WEEKDAY_LD_0900",
+          "departure": "2026-12-28T09:00",
+          "arrival": "2026-12-28T09:20",
+          "service_date": "2026-12-28",
+          "service_departure": "09:00",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 83,
+            "total_duration_ns": 1230229700,
+            "load_duration_ns": 4242000,
+            "prompt_eval_duration_ns": 15524000,
+            "eval_duration_ns": 1187672000,
+            "done_reason": "stop",
+            "wall_ms": 1251.141,
+            "prompt_eval_cached_count": 238
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 361,
+            "eval_count": 19,
+            "total_duration_ns": 313295600,
+            "load_duration_ns": 5808200,
+            "prompt_eval_duration_ns": 13535000,
+            "eval_duration_ns": 261987000,
+            "done_reason": "stop",
+            "wall_ms": 316.423,
+            "prompt_eval_cached_count": 360
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.728
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H07",
+      "stratum": "boundary",
+      "question": "On 2026-12-26 at 00:31 IST, find the latest direct shuttle departure from North Gate to Town Station within 40 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 15,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_NT_0100",
+      "departure": "2026-12-26T01:00",
+      "explanation": "SAT_NT_0100 departs 2026-12-26T01:00 IST and arrives 2026-12-26T01:30 IST. Schedule service date 2026-12-26; recorded departure 01:00; wheelchair yes.",
+      "wall_ms": 1613.967,
+      "agent_wall_ms": 1613.831,
+      "input_tokens": 595,
+      "output_tokens": 99,
+      "total_tokens": 694,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_NT_0100",
+        "departure": "2026-12-26T01:00"
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-26",
+          "time": "00:31",
+          "wheelchair_required": false,
+          "mode": "last",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_NT_0100",
+            "departure": "2026-12-26T01:00",
+            "arrival": "2026-12-26T01:30",
+            "service_date": "2026-12-26",
+            "service_departure": "01:00",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 14,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 13,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_NT_0100",
+          "departure": "2026-12-26T01:00",
+          "arrival": "2026-12-26T01:30",
+          "service_date": "2026-12-26",
+          "service_departure": "01:00",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 82,
+            "total_duration_ns": 1267443200,
+            "load_duration_ns": 18983600,
+            "prompt_eval_duration_ns": 24310000,
+            "eval_duration_ns": 1187739000,
+            "done_reason": "stop",
+            "wall_ms": 1270.612,
+            "prompt_eval_cached_count": 189
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 356,
+            "eval_count": 17,
+            "total_duration_ns": 337675200,
+            "load_duration_ns": 5399700,
+            "prompt_eval_duration_ns": 57038000,
+            "eval_duration_ns": 243847000,
+            "done_reason": "stop",
+            "wall_ms": 341.139,
+            "prompt_eval_cached_count": 144
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.011
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H07",
+      "stratum": "boundary",
+      "question": "On 2026-12-26 at 00:31 IST, find the latest direct shuttle departure from North Gate to Town Station within 40 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 16,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "HOL_NT_2445",
+      "departure": "2026-12-26T00:45",
+      "explanation": "HOL_NT_2445 departs 2026-12-26T00:45 IST and arrives 2026-12-26T01:15 IST. Schedule service date 2026-12-25; recorded departure 24:45; wheelchair unknown.",
+      "wall_ms": 1596.833,
+      "agent_wall_ms": 1596.676,
+      "input_tokens": 674,
+      "output_tokens": 100,
+      "total_tokens": 774,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": false,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_NT_0100",
+        "departure": "2026-12-26T01:00"
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-26",
+          "time": "00:31",
+          "wheelchair_required": false,
+          "mode": "last",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-25",
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "HOL_NT_2445",
+            "departure": "2026-12-26T00:45",
+            "arrival": "2026-12-26T01:15",
+            "service_date": "2026-12-25",
+            "service_departure": "24:45",
+            "wheelchair": "unknown"
+          },
+          {
+            "trip_id": "SAT_NT_0100",
+            "departure": "2026-12-26T01:00",
+            "arrival": "2026-12-26T01:30",
+            "service_date": "2026-12-26",
+            "service_departure": "01:00",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 28,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 26,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "HOL_NT_2445",
+          "departure": "2026-12-26T00:45",
+          "arrival": "2026-12-26T01:15",
+          "service_date": "2026-12-25",
+          "service_departure": "24:45",
+          "wheelchair": "unknown"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 82,
+            "total_duration_ns": 1240305300,
+            "load_duration_ns": 5368900,
+            "prompt_eval_duration_ns": 15299000,
+            "eval_duration_ns": 1180563000,
+            "done_reason": "stop",
+            "wall_ms": 1242.571,
+            "prompt_eval_cached_count": 238
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 435,
+            "eval_count": 18,
+            "total_duration_ns": 350319900,
+            "load_duration_ns": 5880500,
+            "prompt_eval_duration_ns": 50620000,
+            "eval_duration_ns": 257560999,
+            "done_reason": "stop",
+            "wall_ms": 352.405,
+            "prompt_eval_cached_count": 263
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.816
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H05",
+      "stratum": "boundary",
+      "question": "On 2026-12-26 at 00:00 IST, find the earliest direct shuttle departure from North Gate to Town Station within 30 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 17,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "HOL_NT_2400",
+      "departure": "2026-12-26T00:00",
+      "explanation": "HOL_NT_2400 departs 2026-12-26T00:00 IST and arrives 2026-12-26T00:30 IST. Schedule service date 2026-12-25; recorded departure 24:00; wheelchair yes.",
+      "wall_ms": 1676.348,
+      "agent_wall_ms": 1676.186,
+      "input_tokens": 675,
+      "output_tokens": 99,
+      "total_tokens": 774,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "HOL_NT_2400",
+        "departure": "2026-12-26T00:00"
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-26",
+          "time": "00:00",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 30
+        },
+        "searched_service_dates": [
+          "2026-12-25",
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "HOL_NT_2400",
+            "departure": "2026-12-26T00:00",
+            "arrival": "2026-12-26T00:30",
+            "service_date": "2026-12-25",
+            "service_departure": "24:00",
+            "wheelchair": "yes"
+          },
+          {
+            "trip_id": "SAT_NT_0030",
+            "departure": "2026-12-26T00:30",
+            "arrival": "2026-12-26T01:00",
+            "service_date": "2026-12-26",
+            "service_departure": "00:30",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 28,
+          "inactive_service": 4,
+          "cancelled": 0,
+          "outside_window": 22,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "HOL_NT_2400",
+          "departure": "2026-12-26T00:00",
+          "arrival": "2026-12-26T00:30",
+          "service_date": "2026-12-25",
+          "service_departure": "24:00",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 81,
+            "total_duration_ns": 1229577600,
+            "load_duration_ns": 5967200,
+            "prompt_eval_duration_ns": 24713000,
+            "eval_duration_ns": 1162294000,
+            "done_reason": "stop",
+            "wall_ms": 1282.426,
+            "prompt_eval_cached_count": 195
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 436,
+            "eval_count": 18,
+            "total_duration_ns": 374251500,
+            "load_duration_ns": 6057300,
+            "prompt_eval_duration_ns": 73887000,
+            "eval_duration_ns": 258154999,
+            "done_reason": "stop",
+            "wall_ms": 391.844,
+            "prompt_eval_cached_count": 150
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.93
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H05",
+      "stratum": "boundary",
+      "question": "On 2026-12-26 at 00:00 IST, find the earliest direct shuttle departure from North Gate to Town Station within 30 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 18,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_NT_0030",
+      "departure": "2026-12-26T00:30",
+      "explanation": "SAT_NT_0030 departs 2026-12-26T00:30 IST and arrives 2026-12-26T01:00 IST. Schedule service date 2026-12-26; recorded departure 00:30; wheelchair yes.",
+      "wall_ms": 1562.038,
+      "agent_wall_ms": 1561.832,
+      "input_tokens": 596,
+      "output_tokens": 98,
+      "total_tokens": 694,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": false,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "HOL_NT_2400",
+        "departure": "2026-12-26T00:00"
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-26",
+          "time": "00:00",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 30
+        },
+        "searched_service_dates": [
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_NT_0030",
+            "departure": "2026-12-26T00:30",
+            "arrival": "2026-12-26T01:00",
+            "service_date": "2026-12-26",
+            "service_departure": "00:30",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 14,
+          "inactive_service": 2,
+          "cancelled": 0,
+          "outside_window": 11,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_NT_0030",
+          "departure": "2026-12-26T00:30",
+          "arrival": "2026-12-26T01:00",
+          "service_date": "2026-12-26",
+          "service_departure": "00:30",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 81,
+            "total_duration_ns": 1215226900,
+            "load_duration_ns": 5436800,
+            "prompt_eval_duration_ns": 16239000,
+            "eval_duration_ns": 1155880000,
+            "done_reason": "stop",
+            "wall_ms": 1220.81,
+            "prompt_eval_cached_count": 238
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 357,
+            "eval_count": 17,
+            "total_duration_ns": 319727300,
+            "load_duration_ns": 6915100,
+            "prompt_eval_duration_ns": 33674000,
+            "eval_duration_ns": 242190000,
+            "done_reason": "stop",
+            "wall_ms": 339.348,
+            "prompt_eval_cached_count": 264
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.674
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H18",
+      "stratum": "accessibility",
+      "question": "On 2026-12-26 at 00:30 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 30 minutes (inclusive). Wheelchair accessibility is required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 19,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_LD_0050",
+      "departure": "2026-12-26T00:50",
+      "explanation": "SAT_LD_0050 departs 2026-12-26T00:50 IST and arrives 2026-12-26T01:10 IST. Schedule service date 2026-12-26; recorded departure 00:50; wheelchair yes.",
+      "wall_ms": 1595.802,
+      "agent_wall_ms": 1595.652,
+      "input_tokens": 596,
+      "output_tokens": 100,
+      "total_tokens": 696,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_LD_0050",
+        "departure": "2026-12-26T00:50"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-26",
+          "time": "00:30",
+          "wheelchair_required": true,
+          "mode": "earliest",
+          "max_wait_minutes": 30
+        },
+        "searched_service_dates": [
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_LD_0050",
+            "departure": "2026-12-26T00:50",
+            "arrival": "2026-12-26T01:10",
+            "service_date": "2026-12-26",
+            "service_departure": "00:50",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 1,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 16,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 14,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_LD_0050",
+          "departure": "2026-12-26T00:50",
+          "arrival": "2026-12-26T01:10",
+          "service_date": "2026-12-26",
+          "service_departure": "00:50",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 238,
+            "eval_count": 83,
+            "total_duration_ns": 1247092100,
+            "load_duration_ns": 5952900,
+            "prompt_eval_duration_ns": 23616000,
+            "eval_duration_ns": 1185210000,
+            "done_reason": "stop",
+            "wall_ms": 1249.936,
+            "prompt_eval_cached_count": 195
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 358,
+            "eval_count": 17,
+            "total_duration_ns": 341818200,
+            "load_duration_ns": 4863900,
+            "prompt_eval_duration_ns": 56874000,
+            "eval_duration_ns": 245535000,
+            "done_reason": "stop",
+            "wall_ms": 344.052,
+            "prompt_eval_cached_count": 150
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.733
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H18",
+      "stratum": "accessibility",
+      "question": "On 2026-12-26 at 00:30 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 30 minutes (inclusive). Wheelchair accessibility is required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 20,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_LD_0050",
+      "departure": "2026-12-26T00:50",
+      "explanation": "SAT_LD_0050 departs 2026-12-26T00:50 IST and arrives 2026-12-26T01:10 IST. Schedule service date 2026-12-26; recorded departure 00:50; wheelchair yes.",
+      "wall_ms": 1588.707,
+      "agent_wall_ms": 1588.56,
+      "input_tokens": 596,
+      "output_tokens": 100,
+      "total_tokens": 696,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_LD_0050",
+        "departure": "2026-12-26T00:50"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-26",
+          "time": "00:30",
+          "wheelchair_required": true,
+          "mode": "earliest",
+          "max_wait_minutes": 30
+        },
+        "searched_service_dates": [
+          "2026-12-25",
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_LD_0050",
+            "departure": "2026-12-26T00:50",
+            "arrival": "2026-12-26T01:10",
+            "service_date": "2026-12-26",
+            "service_departure": "00:50",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 1,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 32,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 29,
+          "not_accessible": 1
+        },
+        "selected": {
+          "trip_id": "SAT_LD_0050",
+          "departure": "2026-12-26T00:50",
+          "arrival": "2026-12-26T01:10",
+          "service_date": "2026-12-26",
+          "service_departure": "00:50",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 238,
+            "eval_count": 83,
+            "total_duration_ns": 1249068500,
+            "load_duration_ns": 5332600,
+            "prompt_eval_duration_ns": 15744000,
+            "eval_duration_ns": 1195022000,
+            "done_reason": "stop",
+            "wall_ms": 1271.838,
+            "prompt_eval_cached_count": 237
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 358,
+            "eval_count": 17,
+            "total_duration_ns": 294348200,
+            "load_duration_ns": 6945000,
+            "prompt_eval_duration_ns": 13855000,
+            "eval_duration_ns": 241874000,
+            "done_reason": "stop",
+            "wall_ms": 314.643,
+            "prompt_eval_cached_count": 357
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.089
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H01",
+      "stratum": "prior_service_day",
+      "question": "On 2026-12-26 at 00:09 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 120 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 21,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "HOL_LD_2418",
+      "departure": "2026-12-26T00:18",
+      "explanation": "HOL_LD_2418 departs 2026-12-26T00:18 IST and arrives 2026-12-26T00:38 IST. Schedule service date 2026-12-25; recorded departure 24:18; wheelchair yes.",
+      "wall_ms": 1673.069,
+      "agent_wall_ms": 1672.858,
+      "input_tokens": 837,
+      "output_tokens": 102,
+      "total_tokens": 939,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "HOL_LD_2418",
+        "departure": "2026-12-26T00:18"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-26",
+          "time": "00:09",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-25",
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "HOL_LD_2418",
+            "departure": "2026-12-26T00:18",
+            "arrival": "2026-12-26T00:38",
+            "service_date": "2026-12-25",
+            "service_departure": "24:18",
+            "wheelchair": "yes"
+          },
+          {
+            "trip_id": "SAT_LD_0035",
+            "departure": "2026-12-26T00:35",
+            "arrival": "2026-12-26T00:55",
+            "service_date": "2026-12-26",
+            "service_departure": "00:35",
+            "wheelchair": "unknown"
+          },
+          {
+            "trip_id": "HOL_LD_2440",
+            "departure": "2026-12-26T00:40",
+            "arrival": "2026-12-26T01:00",
+            "service_date": "2026-12-25",
+            "service_departure": "24:40",
+            "wheelchair": "no"
+          },
+          {
+            "trip_id": "SAT_LD_0050",
+            "departure": "2026-12-26T00:50",
+            "arrival": "2026-12-26T01:10",
+            "service_date": "2026-12-26",
+            "service_departure": "00:50",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 32,
+          "inactive_service": 5,
+          "cancelled": 0,
+          "outside_window": 23,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "HOL_LD_2418",
+          "departure": "2026-12-26T00:18",
+          "arrival": "2026-12-26T00:38",
+          "service_date": "2026-12-25",
+          "service_departure": "24:18",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 240,
+            "eval_count": 84,
+            "total_duration_ns": 1250594800,
+            "load_duration_ns": 4878400,
+            "prompt_eval_duration_ns": 23112000,
+            "eval_duration_ns": 1191276000,
+            "done_reason": "stop",
+            "wall_ms": 1253.862,
+            "prompt_eval_cached_count": 195
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 597,
+            "eval_count": 18,
+            "total_duration_ns": 414113100,
+            "load_duration_ns": 5397000,
+            "prompt_eval_duration_ns": 108357000,
+            "eval_duration_ns": 263495000,
+            "done_reason": "stop",
+            "wall_ms": 416.63,
+            "prompt_eval_cached_count": 150
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.992
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H01",
+      "stratum": "prior_service_day",
+      "question": "On 2026-12-26 at 00:09 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 120 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 22,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_LD_0035",
+      "departure": "2026-12-26T00:35",
+      "explanation": "SAT_LD_0035 departs 2026-12-26T00:35 IST and arrives 2026-12-26T00:55 IST. Schedule service date 2026-12-26; recorded departure 00:35; wheelchair unknown.",
+      "wall_ms": 1621.348,
+      "agent_wall_ms": 1621.194,
+      "input_tokens": 679,
+      "output_tokens": 101,
+      "total_tokens": 780,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": false,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "HOL_LD_2418",
+        "departure": "2026-12-26T00:18"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-26",
+          "time": "00:09",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_LD_0035",
+            "departure": "2026-12-26T00:35",
+            "arrival": "2026-12-26T00:55",
+            "service_date": "2026-12-26",
+            "service_departure": "00:35",
+            "wheelchair": "unknown"
+          },
+          {
+            "trip_id": "SAT_LD_0050",
+            "departure": "2026-12-26T00:50",
+            "arrival": "2026-12-26T01:10",
+            "service_date": "2026-12-26",
+            "service_departure": "00:50",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 16,
+          "inactive_service": 2,
+          "cancelled": 0,
+          "outside_window": 12,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_LD_0035",
+          "departure": "2026-12-26T00:35",
+          "arrival": "2026-12-26T00:55",
+          "service_date": "2026-12-26",
+          "service_departure": "00:35",
+          "wheelchair": "unknown"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 240,
+            "eval_count": 84,
+            "total_duration_ns": 1264927700,
+            "load_duration_ns": 18521300,
+            "prompt_eval_duration_ns": 15795000,
+            "eval_duration_ns": 1191882000,
+            "done_reason": "stop",
+            "wall_ms": 1272.074,
+            "prompt_eval_cached_count": 239
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 439,
+            "eval_count": 17,
+            "total_duration_ns": 344800000,
+            "load_duration_ns": 5335300,
+            "prompt_eval_duration_ns": 50971000,
+            "eval_duration_ns": 247209000,
+            "done_reason": "stop",
+            "wall_ms": 347.093,
+            "prompt_eval_cached_count": 268
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.771
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H09",
+      "stratum": "cross_midnight",
+      "question": "On 2026-12-26 at 23:59 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 60 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 23,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_LD_2427",
+      "departure": "2026-12-27T00:27",
+      "explanation": "SAT_LD_2427 departs 2026-12-27T00:27 IST and arrives 2026-12-27T00:47 IST. Schedule service date 2026-12-26; recorded departure 24:27; wheelchair yes.",
+      "wall_ms": 1588.307,
+      "agent_wall_ms": 1588.135,
+      "input_tokens": 598,
+      "output_tokens": 100,
+      "total_tokens": 698,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": false,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "SUN_LD_0020",
+        "departure": "2026-12-27T00:20"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-26",
+          "time": "23:59",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 60
+        },
+        "searched_service_dates": [
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_LD_2427",
+            "departure": "2026-12-27T00:27",
+            "arrival": "2026-12-27T00:47",
+            "service_date": "2026-12-26",
+            "service_departure": "24:27",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 16,
+          "inactive_service": 3,
+          "cancelled": 1,
+          "outside_window": 11,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_LD_2427",
+          "departure": "2026-12-27T00:27",
+          "arrival": "2026-12-27T00:47",
+          "service_date": "2026-12-26",
+          "service_departure": "24:27",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 83,
+            "total_duration_ns": 1237325800,
+            "load_duration_ns": 6303700,
+            "prompt_eval_duration_ns": 24091000,
+            "eval_duration_ns": 1173219000,
+            "done_reason": "stop",
+            "wall_ms": 1240.471,
+            "prompt_eval_cached_count": 192
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 359,
+            "eval_count": 17,
+            "total_duration_ns": 339433400,
+            "load_duration_ns": 5072100,
+            "prompt_eval_duration_ns": 59788000,
+            "eval_duration_ns": 239865000,
+            "done_reason": "stop",
+            "wall_ms": 345.742,
+            "prompt_eval_cached_count": 147
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.866
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H09",
+      "stratum": "cross_midnight",
+      "question": "On 2026-12-26 at 23:59 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 60 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 24,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SUN_LD_0020",
+      "departure": "2026-12-27T00:20",
+      "explanation": "SUN_LD_0020 departs 2026-12-27T00:20 IST and arrives 2026-12-27T00:40 IST. Schedule service date 2026-12-27; recorded departure 00:20; wheelchair no.",
+      "wall_ms": 1614.337,
+      "agent_wall_ms": 1614.156,
+      "input_tokens": 677,
+      "output_tokens": 101,
+      "total_tokens": 778,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "SUN_LD_0020",
+        "departure": "2026-12-27T00:20"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-26",
+          "time": "23:59",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 60
+        },
+        "searched_service_dates": [
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SUN_LD_0020",
+            "departure": "2026-12-27T00:20",
+            "arrival": "2026-12-27T00:40",
+            "service_date": "2026-12-27",
+            "service_departure": "00:20",
+            "wheelchair": "no"
+          },
+          {
+            "trip_id": "SAT_LD_2427",
+            "departure": "2026-12-27T00:27",
+            "arrival": "2026-12-27T00:47",
+            "service_date": "2026-12-26",
+            "service_departure": "24:27",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 159,
+          "route_match": 48,
+          "inactive_service": 5,
+          "cancelled": 1,
+          "outside_window": 40,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SUN_LD_0020",
+          "departure": "2026-12-27T00:20",
+          "arrival": "2026-12-27T00:40",
+          "service_date": "2026-12-27",
+          "service_departure": "00:20",
+          "wheelchair": "no"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 83,
+            "total_duration_ns": 1232432300,
+            "load_duration_ns": 4908200,
+            "prompt_eval_duration_ns": 15292000,
+            "eval_duration_ns": 1180024000,
+            "done_reason": "stop",
+            "wall_ms": 1238.233,
+            "prompt_eval_cached_count": 238
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 438,
+            "eval_count": 18,
+            "total_duration_ns": 342409600,
+            "load_duration_ns": 5350000,
+            "prompt_eval_duration_ns": 49863000,
+            "eval_duration_ns": 252833000,
+            "done_reason": "stop",
+            "wall_ms": 373.671,
+            "prompt_eval_cached_count": 266
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.132
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H20",
+      "stratum": "accessibility",
+      "question": "On 2026-12-27 at 00:31 IST, find the earliest direct shuttle departure from Town Station to North Gate within 45 minutes (inclusive). Wheelchair accessibility is required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 25,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_TN_2510",
+      "departure": "2026-12-27T01:10",
+      "explanation": "SAT_TN_2510 departs 2026-12-27T01:10 IST and arrives 2026-12-27T01:40 IST. Schedule service date 2026-12-26; recorded departure 25:10; wheelchair yes.",
+      "wall_ms": 1594.508,
+      "agent_wall_ms": 1594.376,
+      "input_tokens": 595,
+      "output_tokens": 99,
+      "total_tokens": 694,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_TN_2510",
+        "departure": "2026-12-27T01:10"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Town Station",
+          "destination": "North Gate",
+          "date": "2026-12-27",
+          "time": "00:31",
+          "wheelchair_required": true,
+          "mode": "earliest",
+          "max_wait_minutes": 45
+        },
+        "searched_service_dates": [
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_TN_2510",
+            "departure": "2026-12-27T01:10",
+            "arrival": "2026-12-27T01:40",
+            "service_date": "2026-12-26",
+            "service_departure": "25:10",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 22,
+          "inactive_service": 1,
+          "cancelled": 0,
+          "outside_window": 20,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_TN_2510",
+          "departure": "2026-12-27T01:10",
+          "arrival": "2026-12-27T01:40",
+          "service_date": "2026-12-26",
+          "service_departure": "25:10",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 238,
+            "eval_count": 81,
+            "total_duration_ns": 1212532400,
+            "load_duration_ns": 8206000,
+            "prompt_eval_duration_ns": 23805000,
+            "eval_duration_ns": 1147582000,
+            "done_reason": "stop",
+            "wall_ms": 1226.904,
+            "prompt_eval_cached_count": 189
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 357,
+            "eval_count": 18,
+            "total_duration_ns": 349759400,
+            "load_duration_ns": 5419600,
+            "prompt_eval_duration_ns": 57282000,
+            "eval_duration_ns": 252190000,
+            "done_reason": "stop",
+            "wall_ms": 365.455,
+            "prompt_eval_cached_count": 144
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.098
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H20",
+      "stratum": "accessibility",
+      "question": "On 2026-12-27 at 00:31 IST, find the earliest direct shuttle departure from Town Station to North Gate within 45 minutes (inclusive). Wheelchair accessibility is required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 26,
+      "model": "qwen3:1.7b",
+      "status": "no_service",
+      "trip_id": null,
+      "departure": null,
+      "explanation": "No eligible direct departure found in the requested time window.",
+      "wall_ms": 1411.803,
+      "agent_wall_ms": 1411.63,
+      "input_tokens": 516,
+      "output_tokens": 93,
+      "total_tokens": 609,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": false,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_TN_2510",
+        "departure": "2026-12-27T01:10"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Town Station",
+          "destination": "North Gate",
+          "date": "2026-12-27",
+          "time": "00:31",
+          "wheelchair_required": true,
+          "mode": "earliest",
+          "max_wait_minutes": 45
+        },
+        "searched_service_dates": [
+          "2026-12-27"
+        ],
+        "candidates": [],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 11,
+          "inactive_service": 1,
+          "cancelled": 0,
+          "outside_window": 10,
+          "not_accessible": 0
+        },
+        "selected": null,
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 238,
+            "eval_count": 81,
+            "total_duration_ns": 1173275700,
+            "load_duration_ns": 4845200,
+            "prompt_eval_duration_ns": 15105000,
+            "eval_duration_ns": 1121123000,
+            "done_reason": "stop",
+            "wall_ms": 1180.055,
+            "prompt_eval_cached_count": 237
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 278,
+            "eval_count": 12,
+            "total_duration_ns": 212237200,
+            "load_duration_ns": 7041000,
+            "prompt_eval_duration_ns": 19854000,
+            "eval_duration_ns": 149236000,
+            "done_reason": "stop",
+            "wall_ms": 229.527,
+            "prompt_eval_cached_count": 259
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.029
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H24",
+      "stratum": "ordinary_controls",
+      "question": "On 2026-12-27 at 08:00 IST, find the earliest direct shuttle departure from Dorm Village to Campus Library within 60 minutes (inclusive). Wheelchair accessibility is required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 27,
+      "model": "qwen3:1.7b",
+      "status": "error",
+      "trip_id": null,
+      "departure": null,
+      "explanation": "A recorded operational or model error occurred.",
+      "wall_ms": 1472.239,
+      "agent_wall_ms": 1472.115,
+      "input_tokens": 518,
+      "output_tokens": 95,
+      "total_tokens": 613,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": "AgentError",
+      "correct": false,
+      "runtime_error": true,
+      "variant": "baseline",
+      "expected": {
+        "status": "unknown_accessibility",
+        "trip_id": null,
+        "departure": null
+      },
+      "evidence": {
+        "query": {
+          "origin": "Dorm Village",
+          "destination": "Campus Library",
+          "date": "2026-12-27",
+          "time": "08:00",
+          "wheelchair_required": true,
+          "mode": "earliest",
+          "max_wait_minutes": 60
+        },
+        "searched_service_dates": [
+          "2026-12-27"
+        ],
+        "candidates": [],
+        "unknown_accessibility_count": 1,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 12,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 11,
+          "not_accessible": 0
+        },
+        "selected": null,
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 238,
+            "eval_count": 83,
+            "total_duration_ns": 1215888700,
+            "load_duration_ns": 4284400,
+            "prompt_eval_duration_ns": 23078000,
+            "eval_duration_ns": 1159282000,
+            "done_reason": "stop",
+            "wall_ms": 1218.986,
+            "prompt_eval_cached_count": 193
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 280,
+            "eval_count": 12,
+            "total_duration_ns": 230667100,
+            "load_duration_ns": 5885900,
+            "prompt_eval_duration_ns": 45434000,
+            "eval_duration_ns": 150006000,
+            "done_reason": "stop",
+            "wall_ms": 251.365,
+            "prompt_eval_cached_count": 148
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.864
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H24",
+      "stratum": "ordinary_controls",
+      "question": "On 2026-12-27 at 08:00 IST, find the earliest direct shuttle departure from Dorm Village to Campus Library within 60 minutes (inclusive). Wheelchair accessibility is required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 28,
+      "model": "qwen3:1.7b",
+      "status": "error",
+      "trip_id": null,
+      "departure": null,
+      "explanation": "A recorded operational or model error occurred.",
+      "wall_ms": 1410.959,
+      "agent_wall_ms": 1410.78,
+      "input_tokens": 518,
+      "output_tokens": 95,
+      "total_tokens": 613,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": "AgentError",
+      "correct": false,
+      "runtime_error": true,
+      "variant": "fixed",
+      "expected": {
+        "status": "unknown_accessibility",
+        "trip_id": null,
+        "departure": null
+      },
+      "evidence": {
+        "query": {
+          "origin": "Dorm Village",
+          "destination": "Campus Library",
+          "date": "2026-12-27",
+          "time": "08:00",
+          "wheelchair_required": true,
+          "mode": "earliest",
+          "max_wait_minutes": 60
+        },
+        "searched_service_dates": [
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "candidates": [],
+        "unknown_accessibility_count": 1,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 24,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 23,
+          "not_accessible": 0
+        },
+        "selected": null,
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 238,
+            "eval_count": 83,
+            "total_duration_ns": 1202615100,
+            "load_duration_ns": 5380300,
+            "prompt_eval_duration_ns": 16759000,
+            "eval_duration_ns": 1152212000,
+            "done_reason": "stop",
+            "wall_ms": 1206.341,
+            "prompt_eval_cached_count": 237
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 280,
+            "eval_count": 12,
+            "total_duration_ns": 199341700,
+            "load_duration_ns": 7476400,
+            "prompt_eval_duration_ns": 13964000,
+            "eval_duration_ns": 147356000,
+            "done_reason": "stop",
+            "wall_ms": 202.165,
+            "prompt_eval_cached_count": 279
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.164
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H08",
+      "stratum": "boundary",
+      "question": "On 2026-12-27 at 00:04 IST, find the earliest direct shuttle departure from North Gate to Town Station within 1 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 29,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_NT_2405",
+      "departure": "2026-12-27T00:05",
+      "explanation": "SAT_NT_2405 departs 2026-12-27T00:05 IST and arrives 2026-12-27T00:35 IST. Schedule service date 2026-12-26; recorded departure 24:05; wheelchair yes.",
+      "wall_ms": 1573.491,
+      "agent_wall_ms": 1573.355,
+      "input_tokens": 674,
+      "output_tokens": 99,
+      "total_tokens": 773,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_NT_2405",
+        "departure": "2026-12-27T00:05"
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-27",
+          "time": "00:04",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_NT_2405",
+            "departure": "2026-12-27T00:05",
+            "arrival": "2026-12-27T00:35",
+            "service_date": "2026-12-26",
+            "service_departure": "24:05",
+            "wheelchair": "yes"
+          },
+          {
+            "trip_id": "SUN_NT_0010",
+            "departure": "2026-12-27T00:10",
+            "arrival": "2026-12-27T00:40",
+            "service_date": "2026-12-27",
+            "service_departure": "00:10",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 28,
+          "inactive_service": 5,
+          "cancelled": 0,
+          "outside_window": 21,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_NT_2405",
+          "departure": "2026-12-27T00:05",
+          "arrival": "2026-12-27T00:35",
+          "service_date": "2026-12-26",
+          "service_departure": "24:05",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 238,
+            "eval_count": 82,
+            "total_duration_ns": 1202061300,
+            "load_duration_ns": 4265800,
+            "prompt_eval_duration_ns": 22960000,
+            "eval_duration_ns": 1143687000,
+            "done_reason": "stop",
+            "wall_ms": 1205.558,
+            "prompt_eval_cached_count": 193
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 436,
+            "eval_count": 17,
+            "total_duration_ns": 340550400,
+            "load_duration_ns": 5384600,
+            "prompt_eval_duration_ns": 73855000,
+            "eval_duration_ns": 231747000,
+            "done_reason": "stop",
+            "wall_ms": 365.502,
+            "prompt_eval_cached_count": 148
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.266
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H08",
+      "stratum": "boundary",
+      "question": "On 2026-12-27 at 00:04 IST, find the earliest direct shuttle departure from North Gate to Town Station within 1 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 30,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SUN_NT_0010",
+      "departure": "2026-12-27T00:10",
+      "explanation": "SUN_NT_0010 departs 2026-12-27T00:10 IST and arrives 2026-12-27T00:40 IST. Schedule service date 2026-12-27; recorded departure 00:10; wheelchair yes.",
+      "wall_ms": 1546.237,
+      "agent_wall_ms": 1546.104,
+      "input_tokens": 596,
+      "output_tokens": 100,
+      "total_tokens": 696,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": false,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_NT_2405",
+        "departure": "2026-12-27T00:05"
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-27",
+          "time": "00:04",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-27"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SUN_NT_0010",
+            "departure": "2026-12-27T00:10",
+            "arrival": "2026-12-27T00:40",
+            "service_date": "2026-12-27",
+            "service_departure": "00:10",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 14,
+          "inactive_service": 3,
+          "cancelled": 0,
+          "outside_window": 10,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SUN_NT_0010",
+          "departure": "2026-12-27T00:10",
+          "arrival": "2026-12-27T00:40",
+          "service_date": "2026-12-27",
+          "service_departure": "00:10",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 238,
+            "eval_count": 82,
+            "total_duration_ns": 1207535000,
+            "load_duration_ns": 4272000,
+            "prompt_eval_duration_ns": 15815000,
+            "eval_duration_ns": 1151168000,
+            "done_reason": "stop",
+            "wall_ms": 1210.01,
+            "prompt_eval_cached_count": 237
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 358,
+            "eval_count": 18,
+            "total_duration_ns": 326568900,
+            "load_duration_ns": 6485800,
+            "prompt_eval_duration_ns": 32153000,
+            "eval_duration_ns": 254304000,
+            "done_reason": "stop",
+            "wall_ms": 333.205,
+            "prompt_eval_cached_count": 264
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.924
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H04",
+      "stratum": "prior_service_day",
+      "question": "On 2026-12-27 at 01:00 IST, find the earliest direct shuttle departure from Town Station to North Gate within 120 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 31,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_TN_2510",
+      "departure": "2026-12-27T01:10",
+      "explanation": "SAT_TN_2510 departs 2026-12-27T01:10 IST and arrives 2026-12-27T01:40 IST. Schedule service date 2026-12-26; recorded departure 25:10; wheelchair yes.",
+      "wall_ms": 1649.704,
+      "agent_wall_ms": 1649.313,
+      "input_tokens": 680,
+      "output_tokens": 100,
+      "total_tokens": 780,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_TN_2510",
+        "departure": "2026-12-27T01:10"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Town Station",
+          "destination": "North Gate",
+          "date": "2026-12-27",
+          "time": "01:00",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_TN_2510",
+            "departure": "2026-12-27T01:10",
+            "arrival": "2026-12-27T01:40",
+            "service_date": "2026-12-26",
+            "service_departure": "25:10",
+            "wheelchair": "yes"
+          },
+          {
+            "trip_id": "SUN_TN_0125",
+            "departure": "2026-12-27T01:25",
+            "arrival": "2026-12-27T01:55",
+            "service_date": "2026-12-27",
+            "service_departure": "01:25",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 22,
+          "inactive_service": 1,
+          "cancelled": 0,
+          "outside_window": 19,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_TN_2510",
+          "departure": "2026-12-27T01:10",
+          "arrival": "2026-12-27T01:40",
+          "service_date": "2026-12-26",
+          "service_departure": "25:10",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 240,
+            "eval_count": 82,
+            "total_duration_ns": 1215613800,
+            "load_duration_ns": 5606600,
+            "prompt_eval_duration_ns": 22680000,
+            "eval_duration_ns": 1150602000,
+            "done_reason": "stop",
+            "wall_ms": 1253.91,
+            "prompt_eval_cached_count": 193
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 440,
+            "eval_count": 18,
+            "total_duration_ns": 370572200,
+            "load_duration_ns": 5416800,
+            "prompt_eval_duration_ns": 79882000,
+            "eval_duration_ns": 254000000,
+            "done_reason": "stop",
+            "wall_ms": 392.973,
+            "prompt_eval_cached_count": 148
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.258
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H04",
+      "stratum": "prior_service_day",
+      "question": "On 2026-12-27 at 01:00 IST, find the earliest direct shuttle departure from Town Station to North Gate within 120 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 32,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SUN_TN_0125",
+      "departure": "2026-12-27T01:25",
+      "explanation": "SUN_TN_0125 departs 2026-12-27T01:25 IST and arrives 2026-12-27T01:55 IST. Schedule service date 2026-12-27; recorded departure 01:25; wheelchair yes.",
+      "wall_ms": 1565.156,
+      "agent_wall_ms": 1564.998,
+      "input_tokens": 601,
+      "output_tokens": 101,
+      "total_tokens": 702,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": false,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_TN_2510",
+        "departure": "2026-12-27T01:10"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Town Station",
+          "destination": "North Gate",
+          "date": "2026-12-27",
+          "time": "01:00",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-27"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SUN_TN_0125",
+            "departure": "2026-12-27T01:25",
+            "arrival": "2026-12-27T01:55",
+            "service_date": "2026-12-27",
+            "service_departure": "01:25",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 11,
+          "inactive_service": 1,
+          "cancelled": 0,
+          "outside_window": 9,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SUN_TN_0125",
+          "departure": "2026-12-27T01:25",
+          "arrival": "2026-12-27T01:55",
+          "service_date": "2026-12-27",
+          "service_departure": "01:25",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 240,
+            "eval_count": 82,
+            "total_duration_ns": 1202198800,
+            "load_duration_ns": 4314800,
+            "prompt_eval_duration_ns": 14914000,
+            "eval_duration_ns": 1149974000,
+            "done_reason": "stop",
+            "wall_ms": 1208.987,
+            "prompt_eval_cached_count": 239
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 361,
+            "eval_count": 19,
+            "total_duration_ns": 334362300,
+            "load_duration_ns": 5229800,
+            "prompt_eval_duration_ns": 32588000,
+            "eval_duration_ns": 262692999,
+            "done_reason": "stop",
+            "wall_ms": 353.942,
+            "prompt_eval_cached_count": 266
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.003
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H17",
+      "stratum": "accessibility",
+      "question": "On 2026-12-26 at 00:30 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 12 minutes (inclusive). Wheelchair accessibility is required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 33,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_LD_0050",
+      "departure": "2026-12-26T00:50",
+      "explanation": "SAT_LD_0050 departs 2026-12-26T00:50 IST and arrives 2026-12-26T01:10 IST. Schedule service date 2026-12-26; recorded departure 00:50; wheelchair yes.",
+      "wall_ms": 1611.906,
+      "agent_wall_ms": 1611.753,
+      "input_tokens": 597,
+      "output_tokens": 101,
+      "total_tokens": 698,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": false,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "unknown_accessibility",
+        "trip_id": null,
+        "departure": null
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-26",
+          "time": "00:30",
+          "wheelchair_required": true,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-25",
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_LD_0050",
+            "departure": "2026-12-26T00:50",
+            "arrival": "2026-12-26T01:10",
+            "service_date": "2026-12-26",
+            "service_departure": "00:50",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 1,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 32,
+          "inactive_service": 2,
+          "cancelled": 0,
+          "outside_window": 27,
+          "not_accessible": 1
+        },
+        "selected": {
+          "trip_id": "SAT_LD_0050",
+          "departure": "2026-12-26T00:50",
+          "arrival": "2026-12-26T01:10",
+          "service_date": "2026-12-26",
+          "service_departure": "00:50",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 238,
+            "eval_count": 84,
+            "total_duration_ns": 1261920500,
+            "load_duration_ns": 7439700,
+            "prompt_eval_duration_ns": 23956000,
+            "eval_duration_ns": 1199340000,
+            "done_reason": "stop",
+            "wall_ms": 1270.016,
+            "prompt_eval_cached_count": 189
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 359,
+            "eval_count": 17,
+            "total_duration_ns": 333072200,
+            "load_duration_ns": 7021500,
+            "prompt_eval_duration_ns": 58214000,
+            "eval_duration_ns": 236848000,
+            "done_reason": "stop",
+            "wall_ms": 339.768,
+            "prompt_eval_cached_count": 144
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.049
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H17",
+      "stratum": "accessibility",
+      "question": "On 2026-12-26 at 00:30 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 12 minutes (inclusive). Wheelchair accessibility is required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 34,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_LD_0050",
+      "departure": "2026-12-26T00:50",
+      "explanation": "SAT_LD_0050 departs 2026-12-26T00:50 IST and arrives 2026-12-26T01:10 IST. Schedule service date 2026-12-26; recorded departure 00:50; wheelchair yes.",
+      "wall_ms": 1555.91,
+      "agent_wall_ms": 1555.759,
+      "input_tokens": 597,
+      "output_tokens": 101,
+      "total_tokens": 698,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": false,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "unknown_accessibility",
+        "trip_id": null,
+        "departure": null
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-26",
+          "time": "00:30",
+          "wheelchair_required": true,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_LD_0050",
+            "departure": "2026-12-26T00:50",
+            "arrival": "2026-12-26T01:10",
+            "service_date": "2026-12-26",
+            "service_departure": "00:50",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 1,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 16,
+          "inactive_service": 1,
+          "cancelled": 0,
+          "outside_window": 13,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_LD_0050",
+          "departure": "2026-12-26T00:50",
+          "arrival": "2026-12-26T01:10",
+          "service_date": "2026-12-26",
+          "service_departure": "00:50",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 238,
+            "eval_count": 84,
+            "total_duration_ns": 1218540300,
+            "load_duration_ns": 4221900,
+            "prompt_eval_duration_ns": 16927000,
+            "eval_duration_ns": 1166514000,
+            "done_reason": "stop",
+            "wall_ms": 1221.29,
+            "prompt_eval_cached_count": 237
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 359,
+            "eval_count": 17,
+            "total_duration_ns": 285337400,
+            "load_duration_ns": 7361500,
+            "prompt_eval_duration_ns": 13774000,
+            "eval_duration_ns": 232649000,
+            "done_reason": "stop",
+            "wall_ms": 332.529,
+            "prompt_eval_cached_count": 358
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.938
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H16",
+      "stratum": "exceptions_cancellation",
+      "question": "On 2026-12-26 at 23:59 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 45 minutes (inclusive). Wheelchair accessibility is required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 35,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_LD_2427",
+      "departure": "2026-12-27T00:27",
+      "explanation": "SAT_LD_2427 departs 2026-12-27T00:27 IST and arrives 2026-12-27T00:47 IST. Schedule service date 2026-12-26; recorded departure 24:27; wheelchair yes.",
+      "wall_ms": 1567.966,
+      "agent_wall_ms": 1567.747,
+      "input_tokens": 597,
+      "output_tokens": 101,
+      "total_tokens": 698,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_LD_2427",
+        "departure": "2026-12-27T00:27"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-26",
+          "time": "23:59",
+          "wheelchair_required": true,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_LD_2427",
+            "departure": "2026-12-27T00:27",
+            "arrival": "2026-12-27T00:47",
+            "service_date": "2026-12-26",
+            "service_departure": "24:27",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 16,
+          "inactive_service": 4,
+          "cancelled": 1,
+          "outside_window": 10,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_LD_2427",
+          "departure": "2026-12-27T00:27",
+          "arrival": "2026-12-27T00:47",
+          "service_date": "2026-12-26",
+          "service_departure": "24:27",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 238,
+            "eval_count": 84,
+            "total_duration_ns": 1228691600,
+            "load_duration_ns": 4350700,
+            "prompt_eval_duration_ns": 23262000,
+            "eval_duration_ns": 1170829000,
+            "done_reason": "stop",
+            "wall_ms": 1231.957,
+            "prompt_eval_cached_count": 192
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 359,
+            "eval_count": 17,
+            "total_duration_ns": 330074900,
+            "load_duration_ns": 5328000,
+            "prompt_eval_duration_ns": 57582000,
+            "eval_duration_ns": 233963000,
+            "done_reason": "stop",
+            "wall_ms": 333.303,
+            "prompt_eval_cached_count": 147
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.221
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H16",
+      "stratum": "exceptions_cancellation",
+      "question": "On 2026-12-26 at 23:59 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 45 minutes (inclusive). Wheelchair accessibility is required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 36,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_LD_2427",
+      "departure": "2026-12-27T00:27",
+      "explanation": "SAT_LD_2427 departs 2026-12-27T00:27 IST and arrives 2026-12-27T00:47 IST. Schedule service date 2026-12-26; recorded departure 24:27; wheelchair yes.",
+      "wall_ms": 1539.355,
+      "agent_wall_ms": 1539.188,
+      "input_tokens": 676,
+      "output_tokens": 101,
+      "total_tokens": 777,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_LD_2427",
+        "departure": "2026-12-27T00:27"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-26",
+          "time": "23:59",
+          "wheelchair_required": true,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_LD_2427",
+            "departure": "2026-12-27T00:27",
+            "arrival": "2026-12-27T00:47",
+            "service_date": "2026-12-26",
+            "service_departure": "24:27",
+            "wheelchair": "yes"
+          },
+          {
+            "trip_id": "SUN_LD_0120",
+            "departure": "2026-12-27T01:20",
+            "arrival": "2026-12-27T01:40",
+            "service_date": "2026-12-27",
+            "service_departure": "01:20",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 159,
+          "route_match": 48,
+          "inactive_service": 6,
+          "cancelled": 1,
+          "outside_window": 38,
+          "not_accessible": 1
+        },
+        "selected": {
+          "trip_id": "SAT_LD_2427",
+          "departure": "2026-12-27T00:27",
+          "arrival": "2026-12-27T00:47",
+          "service_date": "2026-12-26",
+          "service_departure": "24:27",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 238,
+            "eval_count": 84,
+            "total_duration_ns": 1223821300,
+            "load_duration_ns": 6945900,
+            "prompt_eval_duration_ns": 15981000,
+            "eval_duration_ns": 1170477000,
+            "done_reason": "stop",
+            "wall_ms": 1226.934,
+            "prompt_eval_cached_count": 237
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 438,
+            "eval_count": 17,
+            "total_duration_ns": 305434200,
+            "load_duration_ns": 5352000,
+            "prompt_eval_duration_ns": 33706000,
+            "eval_duration_ns": 233371000,
+            "done_reason": "stop",
+            "wall_ms": 309.779,
+            "prompt_eval_cached_count": 340
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.311
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H03",
+      "stratum": "prior_service_day",
+      "question": "On 2026-12-27 at 01:45 IST, find the earliest direct shuttle departure from Dorm Village to Campus Library within 120 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 37,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SUN_DL_0200",
+      "departure": "2026-12-27T02:00",
+      "explanation": "SUN_DL_0200 departs 2026-12-27T02:00 IST and arrives 2026-12-27T02:20 IST. Schedule service date 2026-12-27; recorded departure 02:00; wheelchair yes.",
+      "wall_ms": 1599.443,
+      "agent_wall_ms": 1599.327,
+      "input_tokens": 602,
+      "output_tokens": 102,
+      "total_tokens": 704,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": false,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_DL_2555",
+        "departure": "2026-12-27T01:55"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Dorm Village",
+          "destination": "Campus Library",
+          "date": "2026-12-27",
+          "time": "01:45",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-27"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SUN_DL_0200",
+            "departure": "2026-12-27T02:00",
+            "arrival": "2026-12-27T02:20",
+            "service_date": "2026-12-27",
+            "service_departure": "02:00",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 12,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 11,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SUN_DL_0200",
+          "departure": "2026-12-27T02:00",
+          "arrival": "2026-12-27T02:20",
+          "service_date": "2026-12-27",
+          "service_departure": "02:00",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 240,
+            "eval_count": 84,
+            "total_duration_ns": 1240724600,
+            "load_duration_ns": 5602500,
+            "prompt_eval_duration_ns": 24446000,
+            "eval_duration_ns": 1175080000,
+            "done_reason": "stop",
+            "wall_ms": 1243.784,
+            "prompt_eval_cached_count": 189
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 362,
+            "eval_count": 18,
+            "total_duration_ns": 350988500,
+            "load_duration_ns": 5301800,
+            "prompt_eval_duration_ns": 57624000,
+            "eval_duration_ns": 253112000,
+            "done_reason": "stop",
+            "wall_ms": 353.74,
+            "prompt_eval_cached_count": 144
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.883
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H03",
+      "stratum": "prior_service_day",
+      "question": "On 2026-12-27 at 01:45 IST, find the earliest direct shuttle departure from Dorm Village to Campus Library within 120 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 38,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_DL_2555",
+      "departure": "2026-12-27T01:55",
+      "explanation": "SAT_DL_2555 departs 2026-12-27T01:55 IST and arrives 2026-12-27T02:15 IST. Schedule service date 2026-12-26; recorded departure 25:55; wheelchair unknown.",
+      "wall_ms": 1564.162,
+      "agent_wall_ms": 1564.011,
+      "input_tokens": 680,
+      "output_tokens": 101,
+      "total_tokens": 781,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_DL_2555",
+        "departure": "2026-12-27T01:55"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Dorm Village",
+          "destination": "Campus Library",
+          "date": "2026-12-27",
+          "time": "01:45",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_DL_2555",
+            "departure": "2026-12-27T01:55",
+            "arrival": "2026-12-27T02:15",
+            "service_date": "2026-12-26",
+            "service_departure": "25:55",
+            "wheelchair": "unknown"
+          },
+          {
+            "trip_id": "SUN_DL_0200",
+            "departure": "2026-12-27T02:00",
+            "arrival": "2026-12-27T02:20",
+            "service_date": "2026-12-27",
+            "service_departure": "02:00",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 24,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 22,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_DL_2555",
+          "departure": "2026-12-27T01:55",
+          "arrival": "2026-12-27T02:15",
+          "service_date": "2026-12-26",
+          "service_departure": "25:55",
+          "wheelchair": "unknown"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 240,
+            "eval_count": 84,
+            "total_duration_ns": 1221953600,
+            "load_duration_ns": 5306400,
+            "prompt_eval_duration_ns": 14883000,
+            "eval_duration_ns": 1172304000,
+            "done_reason": "stop",
+            "wall_ms": 1224.343,
+            "prompt_eval_cached_count": 239
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 440,
+            "eval_count": 17,
+            "total_duration_ns": 324829800,
+            "load_duration_ns": 4730300,
+            "prompt_eval_duration_ns": 49534000,
+            "eval_duration_ns": 238558000,
+            "done_reason": "stop",
+            "wall_ms": 337.87,
+            "prompt_eval_cached_count": 268
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.858
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H06",
+      "stratum": "boundary",
+      "question": "On 2026-12-26 at 00:41 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 19 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 39,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_LD_0050",
+      "departure": "2026-12-26T00:50",
+      "explanation": "SAT_LD_0050 departs 2026-12-26T00:50 IST and arrives 2026-12-26T01:10 IST. Schedule service date 2026-12-26; recorded departure 00:50; wheelchair yes.",
+      "wall_ms": 1566.927,
+      "agent_wall_ms": 1566.771,
+      "input_tokens": 598,
+      "output_tokens": 100,
+      "total_tokens": 698,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_LD_0050",
+        "departure": "2026-12-26T00:50"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-26",
+          "time": "00:41",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 19
+        },
+        "searched_service_dates": [
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_LD_0050",
+            "departure": "2026-12-26T00:50",
+            "arrival": "2026-12-26T01:10",
+            "service_date": "2026-12-26",
+            "service_departure": "00:50",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 16,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 15,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_LD_0050",
+          "departure": "2026-12-26T00:50",
+          "arrival": "2026-12-26T01:10",
+          "service_date": "2026-12-26",
+          "service_departure": "00:50",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 83,
+            "total_duration_ns": 1217830800,
+            "load_duration_ns": 6974300,
+            "prompt_eval_duration_ns": 24346000,
+            "eval_duration_ns": 1151667000,
+            "done_reason": "stop",
+            "wall_ms": 1224.382,
+            "prompt_eval_cached_count": 189
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 359,
+            "eval_count": 17,
+            "total_duration_ns": 337230100,
+            "load_duration_ns": 5551900,
+            "prompt_eval_duration_ns": 57638000,
+            "eval_duration_ns": 239281000,
+            "done_reason": "stop",
+            "wall_ms": 340.563,
+            "prompt_eval_cached_count": 144
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.781
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H06",
+      "stratum": "boundary",
+      "question": "On 2026-12-26 at 00:41 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 19 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 40,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_LD_0050",
+      "departure": "2026-12-26T00:50",
+      "explanation": "SAT_LD_0050 departs 2026-12-26T00:50 IST and arrives 2026-12-26T01:10 IST. Schedule service date 2026-12-26; recorded departure 00:50; wheelchair yes.",
+      "wall_ms": 1510.242,
+      "agent_wall_ms": 1510.092,
+      "input_tokens": 598,
+      "output_tokens": 100,
+      "total_tokens": 698,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_LD_0050",
+        "departure": "2026-12-26T00:50"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-26",
+          "time": "00:41",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 19
+        },
+        "searched_service_dates": [
+          "2026-12-25",
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_LD_0050",
+            "departure": "2026-12-26T00:50",
+            "arrival": "2026-12-26T01:10",
+            "service_date": "2026-12-26",
+            "service_departure": "00:50",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 32,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 31,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_LD_0050",
+          "departure": "2026-12-26T00:50",
+          "arrival": "2026-12-26T01:10",
+          "service_date": "2026-12-26",
+          "service_departure": "00:50",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 83,
+            "total_duration_ns": 1210926200,
+            "load_duration_ns": 7694200,
+            "prompt_eval_duration_ns": 15129000,
+            "eval_duration_ns": 1155878000,
+            "done_reason": "stop",
+            "wall_ms": 1218.052,
+            "prompt_eval_cached_count": 238
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 359,
+            "eval_count": 17,
+            "total_duration_ns": 288124700,
+            "load_duration_ns": 4844300,
+            "prompt_eval_duration_ns": 13801000,
+            "eval_duration_ns": 236545000,
+            "done_reason": "stop",
+            "wall_ms": 290.085,
+            "prompt_eval_cached_count": 358
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.857
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H22",
+      "stratum": "ordinary_controls",
+      "question": "On 2026-12-26 at 16:30 IST, find the earliest direct shuttle departure from Dorm Village to Campus Library within 45 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 41,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_DL_1700",
+      "departure": "2026-12-26T17:00",
+      "explanation": "SAT_DL_1700 departs 2026-12-26T17:00 IST and arrives 2026-12-26T17:20 IST. Schedule service date 2026-12-26; recorded departure 17:00; wheelchair yes.",
+      "wall_ms": 1597.306,
+      "agent_wall_ms": 1597.16,
+      "input_tokens": 599,
+      "output_tokens": 101,
+      "total_tokens": 700,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_DL_1700",
+        "departure": "2026-12-26T17:00"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Dorm Village",
+          "destination": "Campus Library",
+          "date": "2026-12-26",
+          "time": "16:30",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-25",
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_DL_1700",
+            "departure": "2026-12-26T17:00",
+            "arrival": "2026-12-26T17:20",
+            "service_date": "2026-12-26",
+            "service_departure": "17:00",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 24,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 23,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_DL_1700",
+          "departure": "2026-12-26T17:00",
+          "arrival": "2026-12-26T17:20",
+          "service_date": "2026-12-26",
+          "service_departure": "17:00",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 84,
+            "total_duration_ns": 1243986400,
+            "load_duration_ns": 5357500,
+            "prompt_eval_duration_ns": 23489000,
+            "eval_duration_ns": 1182322000,
+            "done_reason": "stop",
+            "wall_ms": 1255.215,
+            "prompt_eval_cached_count": 192
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 360,
+            "eval_count": 17,
+            "total_duration_ns": 333492700,
+            "load_duration_ns": 6461800,
+            "prompt_eval_duration_ns": 57313000,
+            "eval_duration_ns": 238377000,
+            "done_reason": "stop",
+            "wall_ms": 340.12,
+            "prompt_eval_cached_count": 147
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.904
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H22",
+      "stratum": "ordinary_controls",
+      "question": "On 2026-12-26 at 16:30 IST, find the earliest direct shuttle departure from Dorm Village to Campus Library within 45 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 42,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SAT_DL_1700",
+      "departure": "2026-12-26T17:00",
+      "explanation": "SAT_DL_1700 departs 2026-12-26T17:00 IST and arrives 2026-12-26T17:20 IST. Schedule service date 2026-12-26; recorded departure 17:00; wheelchair yes.",
+      "wall_ms": 1522.483,
+      "agent_wall_ms": 1522.334,
+      "input_tokens": 599,
+      "output_tokens": 101,
+      "total_tokens": 700,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_DL_1700",
+        "departure": "2026-12-26T17:00"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Dorm Village",
+          "destination": "Campus Library",
+          "date": "2026-12-26",
+          "time": "16:30",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-26"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SAT_DL_1700",
+            "departure": "2026-12-26T17:00",
+            "arrival": "2026-12-26T17:20",
+            "service_date": "2026-12-26",
+            "service_departure": "17:00",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 12,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 11,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SAT_DL_1700",
+          "departure": "2026-12-26T17:00",
+          "arrival": "2026-12-26T17:20",
+          "service_date": "2026-12-26",
+          "service_departure": "17:00",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 84,
+            "total_duration_ns": 1227795500,
+            "load_duration_ns": 6342100,
+            "prompt_eval_duration_ns": 18231000,
+            "eval_duration_ns": 1171453000,
+            "done_reason": "stop",
+            "wall_ms": 1231.474,
+            "prompt_eval_cached_count": 238
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 360,
+            "eval_count": 17,
+            "total_duration_ns": 281869600,
+            "load_duration_ns": 5365100,
+            "prompt_eval_duration_ns": 14255000,
+            "eval_duration_ns": 231346000,
+            "done_reason": "stop",
+            "wall_ms": 288.772,
+            "prompt_eval_cached_count": 359
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.992
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H15",
+      "stratum": "exceptions_cancellation",
+      "question": "On 2026-12-27 at 23:20 IST, find the earliest direct shuttle departure from North Gate to Town Station within 40 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 43,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "EXTRA_NT_2335",
+      "departure": "2026-12-27T23:35",
+      "explanation": "EXTRA_NT_2335 departs 2026-12-27T23:35 IST and arrives 2026-12-28T00:05 IST. Schedule service date 2026-12-27; recorded departure 23:35; wheelchair yes.",
+      "wall_ms": 1633.307,
+      "agent_wall_ms": 1633.154,
+      "input_tokens": 757,
+      "output_tokens": 100,
+      "total_tokens": 857,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "EXTRA_NT_2335",
+        "departure": "2026-12-27T23:35"
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-27",
+          "time": "23:20",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-26",
+          "2026-12-27",
+          "2026-12-28"
+        ],
+        "candidates": [
+          {
+            "trip_id": "EXTRA_NT_2335",
+            "departure": "2026-12-27T23:35",
+            "arrival": "2026-12-28T00:05",
+            "service_date": "2026-12-27",
+            "service_departure": "23:35",
+            "wheelchair": "yes"
+          },
+          {
+            "trip_id": "SUN_NT_2415",
+            "departure": "2026-12-28T00:15",
+            "arrival": "2026-12-28T00:45",
+            "service_date": "2026-12-27",
+            "service_departure": "24:15",
+            "wheelchair": "yes"
+          },
+          {
+            "trip_id": "WEEKDAY_NT_0030",
+            "departure": "2026-12-28T00:30",
+            "arrival": "2026-12-28T01:00",
+            "service_date": "2026-12-28",
+            "service_departure": "00:30",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 159,
+          "route_match": 42,
+          "inactive_service": 8,
+          "cancelled": 0,
+          "outside_window": 31,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "EXTRA_NT_2335",
+          "departure": "2026-12-27T23:35",
+          "arrival": "2026-12-28T00:05",
+          "service_date": "2026-12-27",
+          "service_departure": "23:35",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 82,
+            "total_duration_ns": 1213783700,
+            "load_duration_ns": 7324500,
+            "prompt_eval_duration_ns": 24137000,
+            "eval_duration_ns": 1149164000,
+            "done_reason": "stop",
+            "wall_ms": 1220.2,
+            "prompt_eval_cached_count": 189
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 518,
+            "eval_count": 18,
+            "total_duration_ns": 386480000,
+            "load_duration_ns": 6386200,
+            "prompt_eval_duration_ns": 94360000,
+            "eval_duration_ns": 252312000,
+            "done_reason": "stop",
+            "wall_ms": 410.674,
+            "prompt_eval_cached_count": 144
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.354
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H15",
+      "stratum": "exceptions_cancellation",
+      "question": "On 2026-12-27 at 23:20 IST, find the earliest direct shuttle departure from North Gate to Town Station within 40 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 44,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "EXTRA_NT_2335",
+      "departure": "2026-12-27T23:35",
+      "explanation": "EXTRA_NT_2335 departs 2026-12-27T23:35 IST and arrives 2026-12-28T00:05 IST. Schedule service date 2026-12-27; recorded departure 23:35; wheelchair yes.",
+      "wall_ms": 1544.802,
+      "agent_wall_ms": 1544.612,
+      "input_tokens": 677,
+      "output_tokens": 100,
+      "total_tokens": 777,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "EXTRA_NT_2335",
+        "departure": "2026-12-27T23:35"
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-27",
+          "time": "23:20",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 120
+        },
+        "searched_service_dates": [
+          "2026-12-27"
+        ],
+        "candidates": [
+          {
+            "trip_id": "EXTRA_NT_2335",
+            "departure": "2026-12-27T23:35",
+            "arrival": "2026-12-28T00:05",
+            "service_date": "2026-12-27",
+            "service_departure": "23:35",
+            "wheelchair": "yes"
+          },
+          {
+            "trip_id": "SUN_NT_2415",
+            "departure": "2026-12-28T00:15",
+            "arrival": "2026-12-28T00:45",
+            "service_date": "2026-12-27",
+            "service_departure": "24:15",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 14,
+          "inactive_service": 5,
+          "cancelled": 0,
+          "outside_window": 7,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "EXTRA_NT_2335",
+          "departure": "2026-12-27T23:35",
+          "arrival": "2026-12-28T00:05",
+          "service_date": "2026-12-27",
+          "service_departure": "23:35",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 82,
+            "total_duration_ns": 1212720700,
+            "load_duration_ns": 5820800,
+            "prompt_eval_duration_ns": 15644000,
+            "eval_duration_ns": 1154771000,
+            "done_reason": "stop",
+            "wall_ms": 1218.65,
+            "prompt_eval_cached_count": 238
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 438,
+            "eval_count": 18,
+            "total_duration_ns": 319710700,
+            "load_duration_ns": 5443400,
+            "prompt_eval_duration_ns": 20476000,
+            "eval_duration_ns": 255814000,
+            "done_reason": "stop",
+            "wall_ms": 323.562,
+            "prompt_eval_cached_count": 419
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.116
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H11",
+      "stratum": "cross_midnight",
+      "question": "On 2026-12-27 at 23:41 IST, find the earliest direct shuttle departure from North Gate to Town Station within 60 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 45,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SUN_NT_2415",
+      "departure": "2026-12-28T00:15",
+      "explanation": "SUN_NT_2415 departs 2026-12-28T00:15 IST and arrives 2026-12-28T00:45 IST. Schedule service date 2026-12-27; recorded departure 24:15; wheelchair yes.",
+      "wall_ms": 1554.27,
+      "agent_wall_ms": 1554.113,
+      "input_tokens": 597,
+      "output_tokens": 99,
+      "total_tokens": 696,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "SUN_NT_2415",
+        "departure": "2026-12-28T00:15"
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-27",
+          "time": "23:41",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 60
+        },
+        "searched_service_dates": [
+          "2026-12-27"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SUN_NT_2415",
+            "departure": "2026-12-28T00:15",
+            "arrival": "2026-12-28T00:45",
+            "service_date": "2026-12-27",
+            "service_departure": "24:15",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 14,
+          "inactive_service": 4,
+          "cancelled": 0,
+          "outside_window": 9,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SUN_NT_2415",
+          "departure": "2026-12-28T00:15",
+          "arrival": "2026-12-28T00:45",
+          "service_date": "2026-12-27",
+          "service_departure": "24:15",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 81,
+            "total_duration_ns": 1192800600,
+            "load_duration_ns": 5809500,
+            "prompt_eval_duration_ns": 22502000,
+            "eval_duration_ns": 1128880000,
+            "done_reason": "stop",
+            "wall_ms": 1199.322,
+            "prompt_eval_cached_count": 195
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 358,
+            "eval_count": 18,
+            "total_duration_ns": 345733500,
+            "load_duration_ns": 4811900,
+            "prompt_eval_duration_ns": 56897000,
+            "eval_duration_ns": 248047000,
+            "done_reason": "stop",
+            "wall_ms": 352.529,
+            "prompt_eval_cached_count": 150
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.066
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H11",
+      "stratum": "cross_midnight",
+      "question": "On 2026-12-27 at 23:41 IST, find the earliest direct shuttle departure from North Gate to Town Station within 60 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "AB",
+      "run_order": 46,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "SUN_NT_2415",
+      "departure": "2026-12-28T00:15",
+      "explanation": "SUN_NT_2415 departs 2026-12-28T00:15 IST and arrives 2026-12-28T00:45 IST. Schedule service date 2026-12-27; recorded departure 24:15; wheelchair yes.",
+      "wall_ms": 1539.239,
+      "agent_wall_ms": 1539.1,
+      "input_tokens": 677,
+      "output_tokens": 99,
+      "total_tokens": 776,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "SUN_NT_2415",
+        "departure": "2026-12-28T00:15"
+      },
+      "evidence": {
+        "query": {
+          "origin": "North Gate",
+          "destination": "Town Station",
+          "date": "2026-12-27",
+          "time": "23:41",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 60
+        },
+        "searched_service_dates": [
+          "2026-12-26",
+          "2026-12-27",
+          "2026-12-28"
+        ],
+        "candidates": [
+          {
+            "trip_id": "SUN_NT_2415",
+            "departure": "2026-12-28T00:15",
+            "arrival": "2026-12-28T00:45",
+            "service_date": "2026-12-27",
+            "service_departure": "24:15",
+            "wheelchair": "yes"
+          },
+          {
+            "trip_id": "WEEKDAY_NT_0030",
+            "departure": "2026-12-28T00:30",
+            "arrival": "2026-12-28T01:00",
+            "service_date": "2026-12-28",
+            "service_departure": "00:30",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 159,
+          "route_match": 42,
+          "inactive_service": 6,
+          "cancelled": 0,
+          "outside_window": 34,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "SUN_NT_2415",
+          "departure": "2026-12-28T00:15",
+          "arrival": "2026-12-28T00:45",
+          "service_date": "2026-12-27",
+          "service_departure": "24:15",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 81,
+            "total_duration_ns": 1189547000,
+            "load_duration_ns": 4814400,
+            "prompt_eval_duration_ns": 17520000,
+            "eval_duration_ns": 1137298000,
+            "done_reason": "stop",
+            "wall_ms": 1191.984,
+            "prompt_eval_cached_count": 238
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 438,
+            "eval_count": 18,
+            "total_duration_ns": 320667700,
+            "load_duration_ns": 5281100,
+            "prompt_eval_duration_ns": 33770000,
+            "eval_duration_ns": 247150000,
+            "done_reason": "stop",
+            "wall_ms": 345.1,
+            "prompt_eval_cached_count": 339
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 1.008
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H14",
+      "stratum": "exceptions_cancellation",
+      "question": "On 2026-12-25 at 17:45 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 60 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 47,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "HOL_LD_1815",
+      "departure": "2026-12-25T18:15",
+      "explanation": "HOL_LD_1815 departs 2026-12-25T18:15 IST and arrives 2026-12-25T18:35 IST. Schedule service date 2026-12-25; recorded departure 18:15; wheelchair yes.",
+      "wall_ms": 1594.99,
+      "agent_wall_ms": 1594.835,
+      "input_tokens": 599,
+      "output_tokens": 101,
+      "total_tokens": 700,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "fixed",
+      "expected": {
+        "status": "found",
+        "trip_id": "HOL_LD_1815",
+        "departure": "2026-12-25T18:15"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-25",
+          "time": "17:45",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 60
+        },
+        "searched_service_dates": [
+          "2026-12-24",
+          "2026-12-25"
+        ],
+        "candidates": [
+          {
+            "trip_id": "HOL_LD_1815",
+            "departure": "2026-12-25T18:15",
+            "arrival": "2026-12-25T18:35",
+            "service_date": "2026-12-25",
+            "service_departure": "18:15",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 106,
+          "route_match": 32,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 31,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "HOL_LD_1815",
+          "departure": "2026-12-25T18:15",
+          "arrival": "2026-12-25T18:35",
+          "service_date": "2026-12-25",
+          "service_departure": "18:15",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 83,
+            "total_duration_ns": 1235000300,
+            "load_duration_ns": 5962000,
+            "prompt_eval_duration_ns": 24139000,
+            "eval_duration_ns": 1168865000,
+            "done_reason": "stop",
+            "wall_ms": 1238.487,
+            "prompt_eval_cached_count": 189
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 360,
+            "eval_count": 18,
+            "total_duration_ns": 351331000,
+            "load_duration_ns": 5370100,
+            "prompt_eval_duration_ns": 57809000,
+            "eval_duration_ns": 250926000,
+            "done_reason": "stop",
+            "wall_ms": 354.47,
+            "prompt_eval_cached_count": 144
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.875
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "H14",
+      "stratum": "exceptions_cancellation",
+      "question": "On 2026-12-25 at 17:45 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 60 minutes (inclusive). Wheelchair accessibility is not required.",
+      "seed": 42,
+      "order": "BA",
+      "run_order": 48,
+      "model": "qwen3:1.7b",
+      "status": "found",
+      "trip_id": "HOL_LD_1815",
+      "departure": "2026-12-25T18:15",
+      "explanation": "HOL_LD_1815 departs 2026-12-25T18:15 IST and arrives 2026-12-25T18:35 IST. Schedule service date 2026-12-25; recorded departure 18:15; wheelchair yes.",
+      "wall_ms": 1531.353,
+      "agent_wall_ms": 1531.17,
+      "input_tokens": 599,
+      "output_tokens": 101,
+      "total_tokens": 700,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "error_type": null,
+      "correct": true,
+      "runtime_error": false,
+      "variant": "baseline",
+      "expected": {
+        "status": "found",
+        "trip_id": "HOL_LD_1815",
+        "departure": "2026-12-25T18:15"
+      },
+      "evidence": {
+        "query": {
+          "origin": "Campus Library",
+          "destination": "Dorm Village",
+          "date": "2026-12-25",
+          "time": "17:45",
+          "wheelchair_required": false,
+          "mode": "earliest",
+          "max_wait_minutes": 60
+        },
+        "searched_service_dates": [
+          "2026-12-25"
+        ],
+        "candidates": [
+          {
+            "trip_id": "HOL_LD_1815",
+            "departure": "2026-12-25T18:15",
+            "arrival": "2026-12-25T18:35",
+            "service_date": "2026-12-25",
+            "service_departure": "18:15",
+            "wheelchair": "yes"
+          }
+        ],
+        "unknown_accessibility_count": 0,
+        "filter_counts": {
+          "examined": 53,
+          "route_match": 16,
+          "inactive_service": 0,
+          "cancelled": 0,
+          "outside_window": 15,
+          "not_accessible": 0
+        },
+        "selected": {
+          "trip_id": "HOL_LD_1815",
+          "departure": "2026-12-25T18:15",
+          "arrival": "2026-12-25T18:35",
+          "service_date": "2026-12-25",
+          "service_departure": "18:15",
+          "wheelchair": "yes"
+        },
+        "model_steps": [
+          {
+            "stage": "plan",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 239,
+            "eval_count": 83,
+            "total_duration_ns": 1200746700,
+            "load_duration_ns": 5382800,
+            "prompt_eval_duration_ns": 16684999,
+            "eval_duration_ns": 1148491000,
+            "done_reason": "stop",
+            "wall_ms": 1207.201,
+            "prompt_eval_cached_count": 238
+          },
+          {
+            "stage": "select",
+            "requested_model": "qwen3:1.7b",
+            "response_model": "qwen3:1.7b",
+            "prompt_eval_count": 360,
+            "eval_count": 18,
+            "total_duration_ns": 306898600,
+            "load_duration_ns": 7290700,
+            "prompt_eval_duration_ns": 14010000,
+            "eval_duration_ns": 253436000,
+            "done_reason": "stop",
+            "wall_ms": 322.233,
+            "prompt_eval_cached_count": 359
+          }
+        ],
+        "tool_steps": [
+          {
+            "name": "lookup_departures",
+            "status": "ok",
+            "wall_ms": 0.755
+          }
+        ]
+      }
+    }
+  ]
+}

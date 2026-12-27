@@ -1,0 +1,98 @@
+{
+  "seconds": 113.16666666666667,
+  "frames": 2716,
+  "model_sha256": "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
+  "mp4_sha256": "faac3e5fb53b97fc61e7b8b486209b0bfbb274ced235f80c64e71edd93a22e68",
+  "pictures": [
+    {
+      "section": "the rider",
+      "start_sec": 0.0,
+      "source_kind": "Original explanatory graphic"
+    },
+    {
+      "section": "demo",
+      "start_sec": 15.791666666666666,
+      "source_kind": "Actual demo capture",
+      "image_sha256": "baae9e54d82a9ecedd4d2bf28b55176092039ea57927792d7c1caf54cbc1b2a2"
+    },
+    {
+      "section": "baseline",
+      "start_sec": 21.625,
+      "source_kind": "Sentry capture",
+      "image_sha256": "9f78c3938b0213c081cfcb481007a2e030a1d78705e22dc9dbe4be96b9d9be5b"
+    },
+    {
+      "section": "baseline details",
+      "start_sec": 27.375,
+      "source_kind": "Sentry capture",
+      "image_sha256": "21cfc17af682c2d414c56f8d4d0b26f86e3756f86d6cddc7fc83c589e0f7d39b"
+    },
+    {
+      "section": "the boundary",
+      "start_sec": 35.125,
+      "source_kind": "Verified fixture / original graphic"
+    },
+    {
+      "section": "fixed",
+      "start_sec": 47.041666666666664,
+      "source_kind": "Sentry capture",
+      "image_sha256": "77e30b4c3bf283a329f96c00246eb9c39823340a979e4314165b90b3f2b23714"
+    },
+    {
+      "section": "fixed details",
+      "start_sec": 53.291666666666664,
+      "source_kind": "Sentry capture",
+      "image_sha256": "d93327b66327c33b6ab90716c5f27e2e447a9b92492245e4bc1da5eab8098c20"
+    },
+    {
+      "section": "dashboard",
+      "start_sec": 60.833333333333336,
+      "source_kind": "Sentry capture",
+      "image_sha256": "89bddc94def9c2bdddd171e481b543b568db8e81d9204d3895359cb39fc5edbd"
+    },
+    {
+      "section": "matched holdout",
+      "start_sec": 68.16666666666667,
+      "source_kind": "Measured / paired synthetic holdout"
+    },
+    {
+      "section": "measured trade-offs",
+      "start_sec": 83.5,
+      "source_kind": "Measured / actual provider usage"
+    },
+    {
+      "section": "reproduce",
+      "start_sec": 98.5,
+      "source_kind": "Reproducibility"
+    }
+  ],
+  "ffprobe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24/1",
+        "nb_frames": "2716"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 1,
+        "r_frame_rate": "0/0",
+        "nb_frames": "5305"
+      }
+    ],
+    "format": {
+      "duration": "113.166667",
+      "size": "3975645"
+    }
+  },
+  "audio_qa": {
+    "integrated_lufs": -16.6,
+    "true_peak_dbfs": -1.3
+  },
+  "full_decode": true,
+  "generated_voice": "Piper en_US-ljspeech-high",
+  "music": false
+}

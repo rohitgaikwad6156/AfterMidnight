@@ -1,0 +1,554 @@
+{
+  "synthetic": true,
+  "timezone": "Asia/Kolkata",
+  "stops": [
+    "Campus Library",
+    "North Gate",
+    "Dorm Village",
+    "Town Station"
+  ],
+  "services": [
+    {
+      "service_id": "WEEKDAY",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "start_date": "2026-12-25",
+      "end_date": "2026-12-28"
+    },
+    {
+      "service_id": "SAT",
+      "weekdays": [
+        5
+      ],
+      "start_date": "2026-12-25",
+      "end_date": "2026-12-28"
+    },
+    {
+      "service_id": "SUN",
+      "weekdays": [
+        6
+      ],
+      "start_date": "2026-12-25",
+      "end_date": "2026-12-28"
+    },
+    {
+      "service_id": "HOL",
+      "weekdays": [],
+      "start_date": "2026-12-25",
+      "end_date": "2026-12-28"
+    },
+    {
+      "service_id": "EXTRA",
+      "weekdays": [],
+      "start_date": "2026-12-25",
+      "end_date": "2026-12-28"
+    }
+  ],
+  "exceptions": [
+    {
+      "service_id": "WEEKDAY",
+      "date": "2026-12-25",
+      "type": "remove"
+    },
+    {
+      "service_id": "HOL",
+      "date": "2026-12-25",
+      "type": "add"
+    },
+    {
+      "service_id": "EXTRA",
+      "date": "2026-12-27",
+      "type": "add"
+    }
+  ],
+  "trips": [
+    {
+      "trip_id": "HOL_LD_1815",
+      "service_id": "HOL",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "18:15",
+      "arrival": "18:35",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "HOL_LD_2350",
+      "service_id": "HOL",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "23:50",
+      "arrival": "24:10",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "HOL_LD_2418",
+      "service_id": "HOL",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "24:18",
+      "arrival": "24:38",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "HOL_LD_2440",
+      "service_id": "HOL",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "24:40",
+      "arrival": "25:00",
+      "wheelchair": "no"
+    },
+    {
+      "trip_id": "SAT_LD_0035",
+      "service_id": "SAT",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "00:35",
+      "arrival": "00:55",
+      "wheelchair": "unknown"
+    },
+    {
+      "trip_id": "SAT_LD_0050",
+      "service_id": "SAT",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "00:50",
+      "arrival": "01:10",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SAT_LD_1030",
+      "service_id": "SAT",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "10:30",
+      "arrival": "10:50",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SAT_LD_2358",
+      "service_id": "SAT",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "23:58",
+      "arrival": "24:18",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SAT_LD_2412",
+      "service_id": "SAT",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "24:12",
+      "arrival": "24:32",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SAT_LD_2427",
+      "service_id": "SAT",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "24:27",
+      "arrival": "24:47",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SUN_LD_0020",
+      "service_id": "SUN",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "00:20",
+      "arrival": "00:40",
+      "wheelchair": "no"
+    },
+    {
+      "trip_id": "SUN_LD_0120",
+      "service_id": "SUN",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "01:20",
+      "arrival": "01:40",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SUN_LD_2510",
+      "service_id": "SUN",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "25:10",
+      "arrival": "25:30",
+      "wheelchair": "unknown"
+    },
+    {
+      "trip_id": "WEEKDAY_LD_0600",
+      "service_id": "WEEKDAY",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "06:00",
+      "arrival": "06:20",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "WEEKDAY_LD_0900",
+      "service_id": "WEEKDAY",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "09:00",
+      "arrival": "09:20",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "WEEKDAY_LD_2405",
+      "service_id": "WEEKDAY",
+      "origin": "Campus Library",
+      "destination": "Dorm Village",
+      "departure": "24:05",
+      "arrival": "24:25",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "HOL_NT_2310",
+      "service_id": "HOL",
+      "origin": "North Gate",
+      "destination": "Town Station",
+      "departure": "23:10",
+      "arrival": "23:40",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "HOL_NT_2400",
+      "service_id": "HOL",
+      "origin": "North Gate",
+      "destination": "Town Station",
+      "departure": "24:00",
+      "arrival": "24:30",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "HOL_NT_2445",
+      "service_id": "HOL",
+      "origin": "North Gate",
+      "destination": "Town Station",
+      "departure": "24:45",
+      "arrival": "25:15",
+      "wheelchair": "unknown"
+    },
+    {
+      "trip_id": "SAT_NT_0030",
+      "service_id": "SAT",
+      "origin": "North Gate",
+      "destination": "Town Station",
+      "departure": "00:30",
+      "arrival": "01:00",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SAT_NT_0100",
+      "service_id": "SAT",
+      "origin": "North Gate",
+      "destination": "Town Station",
+      "departure": "01:00",
+      "arrival": "01:30",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SAT_NT_2355",
+      "service_id": "SAT",
+      "origin": "North Gate",
+      "destination": "Town Station",
+      "departure": "23:55",
+      "arrival": "24:25",
+      "wheelchair": "no"
+    },
+    {
+      "trip_id": "SAT_NT_2405",
+      "service_id": "SAT",
+      "origin": "North Gate",
+      "destination": "Town Station",
+      "departure": "24:05",
+      "arrival": "24:35",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SUN_NT_0010",
+      "service_id": "SUN",
+      "origin": "North Gate",
+      "destination": "Town Station",
+      "departure": "00:10",
+      "arrival": "00:40",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SUN_NT_2315",
+      "service_id": "SUN",
+      "origin": "North Gate",
+      "destination": "Town Station",
+      "departure": "23:15",
+      "arrival": "23:45",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SUN_NT_2415",
+      "service_id": "SUN",
+      "origin": "North Gate",
+      "destination": "Town Station",
+      "departure": "24:15",
+      "arrival": "24:45",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "EXTRA_NT_2335",
+      "service_id": "EXTRA",
+      "origin": "North Gate",
+      "destination": "Town Station",
+      "departure": "23:35",
+      "arrival": "24:05",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "WEEKDAY_NT_0930",
+      "service_id": "WEEKDAY",
+      "origin": "North Gate",
+      "destination": "Town Station",
+      "departure": "09:30",
+      "arrival": "10:00",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "WEEKDAY_NT_0030",
+      "service_id": "WEEKDAY",
+      "origin": "North Gate",
+      "destination": "Town Station",
+      "departure": "00:30",
+      "arrival": "01:00",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "WEEKDAY_NT_2350",
+      "service_id": "WEEKDAY",
+      "origin": "North Gate",
+      "destination": "Town Station",
+      "departure": "23:50",
+      "arrival": "24:20",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "HOL_DL_2110",
+      "service_id": "HOL",
+      "origin": "Dorm Village",
+      "destination": "Campus Library",
+      "departure": "21:10",
+      "arrival": "21:30",
+      "wheelchair": "no"
+    },
+    {
+      "trip_id": "HOL_DL_2435",
+      "service_id": "HOL",
+      "origin": "Dorm Village",
+      "destination": "Campus Library",
+      "departure": "24:35",
+      "arrival": "24:55",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SAT_DL_0005",
+      "service_id": "SAT",
+      "origin": "Dorm Village",
+      "destination": "Campus Library",
+      "departure": "00:05",
+      "arrival": "00:25",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SAT_DL_0045",
+      "service_id": "SAT",
+      "origin": "Dorm Village",
+      "destination": "Campus Library",
+      "departure": "00:45",
+      "arrival": "01:05",
+      "wheelchair": "no"
+    },
+    {
+      "trip_id": "SAT_DL_1700",
+      "service_id": "SAT",
+      "origin": "Dorm Village",
+      "destination": "Campus Library",
+      "departure": "17:00",
+      "arrival": "17:20",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SAT_DL_2555",
+      "service_id": "SAT",
+      "origin": "Dorm Village",
+      "destination": "Campus Library",
+      "departure": "25:55",
+      "arrival": "26:15",
+      "wheelchair": "unknown"
+    },
+    {
+      "trip_id": "SUN_DL_0200",
+      "service_id": "SUN",
+      "origin": "Dorm Village",
+      "destination": "Campus Library",
+      "departure": "02:00",
+      "arrival": "02:20",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SUN_DL_0830",
+      "service_id": "SUN",
+      "origin": "Dorm Village",
+      "destination": "Campus Library",
+      "departure": "08:30",
+      "arrival": "08:50",
+      "wheelchair": "unknown"
+    },
+    {
+      "trip_id": "SUN_DL_2310",
+      "service_id": "SUN",
+      "origin": "Dorm Village",
+      "destination": "Campus Library",
+      "departure": "23:10",
+      "arrival": "23:30",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SUN_DL_2440",
+      "service_id": "SUN",
+      "origin": "Dorm Village",
+      "destination": "Campus Library",
+      "departure": "24:40",
+      "arrival": "25:00",
+      "wheelchair": "unknown"
+    },
+    {
+      "trip_id": "WEEKDAY_DL_0035",
+      "service_id": "WEEKDAY",
+      "origin": "Dorm Village",
+      "destination": "Campus Library",
+      "departure": "00:35",
+      "arrival": "00:55",
+      "wheelchair": "no"
+    },
+    {
+      "trip_id": "WEEKDAY_DL_0755",
+      "service_id": "WEEKDAY",
+      "origin": "Dorm Village",
+      "destination": "Campus Library",
+      "departure": "07:55",
+      "arrival": "08:15",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "HOL_TN_2300",
+      "service_id": "HOL",
+      "origin": "Town Station",
+      "destination": "North Gate",
+      "departure": "23:00",
+      "arrival": "23:30",
+      "wheelchair": "no"
+    },
+    {
+      "trip_id": "HOL_TN_2412",
+      "service_id": "HOL",
+      "origin": "Town Station",
+      "destination": "North Gate",
+      "departure": "24:12",
+      "arrival": "24:42",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SAT_TN_0100",
+      "service_id": "SAT",
+      "origin": "Town Station",
+      "destination": "North Gate",
+      "departure": "01:00",
+      "arrival": "01:30",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SAT_TN_0900",
+      "service_id": "SAT",
+      "origin": "Town Station",
+      "destination": "North Gate",
+      "departure": "09:00",
+      "arrival": "09:30",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SAT_TN_2510",
+      "service_id": "SAT",
+      "origin": "Town Station",
+      "destination": "North Gate",
+      "departure": "25:10",
+      "arrival": "25:40",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SUN_TN_0030",
+      "service_id": "SUN",
+      "origin": "Town Station",
+      "destination": "North Gate",
+      "departure": "00:30",
+      "arrival": "01:00",
+      "wheelchair": "no"
+    },
+    {
+      "trip_id": "SUN_TN_0125",
+      "service_id": "SUN",
+      "origin": "Town Station",
+      "destination": "North Gate",
+      "departure": "01:25",
+      "arrival": "01:55",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "SUN_TN_1740",
+      "service_id": "SUN",
+      "origin": "Town Station",
+      "destination": "North Gate",
+      "departure": "17:40",
+      "arrival": "18:10",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "EXTRA_TN_1820",
+      "service_id": "EXTRA",
+      "origin": "Town Station",
+      "destination": "North Gate",
+      "departure": "18:20",
+      "arrival": "18:50",
+      "wheelchair": "unknown"
+    },
+    {
+      "trip_id": "WEEKDAY_TN_1000",
+      "service_id": "WEEKDAY",
+      "origin": "Town Station",
+      "destination": "North Gate",
+      "departure": "10:00",
+      "arrival": "10:30",
+      "wheelchair": "yes"
+    },
+    {
+      "trip_id": "WEEKDAY_TN_0015",
+      "service_id": "WEEKDAY",
+      "origin": "Town Station",
+      "destination": "North Gate",
+      "departure": "00:15",
+      "arrival": "00:45",
+      "wheelchair": "unknown"
+    }
+  ],
+  "cancellations": [
+    {
+      "trip_id": "SAT_LD_2412",
+      "service_date": "2026-12-26"
+    }
+  ]
+}

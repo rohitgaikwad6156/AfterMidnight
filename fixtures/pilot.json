@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "case_id": "P01",
+      "stratum": "pilot_excluded",
+      "question": "On 2026-12-26 at 00:08 IST, find the earliest direct shuttle departure from Town Station to North Gate within 90 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-26",
+        "time": "00:08",
+        "origin": "Town Station",
+        "destination": "North Gate",
+        "max_wait_minutes": 90,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "HOL_TN_2412",
+        "departure": "2026-12-26T00:12"
+      },
+      "note": "Prior Friday holiday service 24:12; Sat 01:00 is the later civil-date-only candidate."
+    }
+  ]
+}

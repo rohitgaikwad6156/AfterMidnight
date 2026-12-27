@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "fixture": "fixtures/timetable.json",
+  "timezone": "Asia/Kolkata",
+  "design": "Frozen 24-case matched holdout; 4 cases per 6 strata. Explicit dates, times, endpoints, wheelchair requirements, and inclusive time windows. Expected answers manually determined from the synthetic service calendar before evaluating the agent.",
+  "cases": [
+    {
+      "case_id": "H01",
+      "stratum": "prior_service_day",
+      "question": "On 2026-12-26 at 00:09 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 120 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-26",
+        "time": "00:09",
+        "origin": "Campus Library",
+        "destination": "Dorm Village",
+        "max_wait_minutes": 120,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "HOL_LD_2418",
+        "departure": "2026-12-26T00:18"
+      },
+      "note": "Fri holiday service 24:18 is Sat 00:18; earlier than Sat 00:35."
+    },
+    {
+      "case_id": "H02",
+      "stratum": "prior_service_day",
+      "question": "On 2026-12-28 at 00:04 IST, find the earliest direct shuttle departure from North Gate to Town Station within 120 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-28",
+        "time": "00:04",
+        "origin": "North Gate",
+        "destination": "Town Station",
+        "max_wait_minutes": 120,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "SUN_NT_2415",
+        "departure": "2026-12-28T00:15"
+      },
+      "note": "Sun 24:15 precedes Monday 00:30."
+    },
+    {
+      "case_id": "H03",
+      "stratum": "prior_service_day",
+      "question": "On 2026-12-27 at 01:45 IST, find the earliest direct shuttle departure from Dorm Village to Campus Library within 120 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-27",
+        "time": "01:45",
+        "origin": "Dorm Village",
+        "destination": "Campus Library",
+        "max_wait_minutes": 120,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_DL_2555",
+        "departure": "2026-12-27T01:55"
+      },
+      "note": "Sat 25:55 precedes Sun 02:00; wheelchair not required."
+    },
+    {
+      "case_id": "H04",
+      "stratum": "prior_service_day",
+      "question": "On 2026-12-27 at 01:00 IST, find the earliest direct shuttle departure from Town Station to North Gate within 120 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-27",
+        "time": "01:00",
+        "origin": "Town Station",
+        "destination": "North Gate",
+        "max_wait_minutes": 120,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_TN_2510",
+        "departure": "2026-12-27T01:10"
+      },
+      "note": "Sat 25:10 precedes Sun 01:25."
+    },
+    {
+      "case_id": "H05",
+      "stratum": "boundary",
+      "question": "On 2026-12-26 at 00:00 IST, find the earliest direct shuttle departure from North Gate to Town Station within 30 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-26",
+        "time": "00:00",
+        "origin": "North Gate",
+        "destination": "Town Station",
+        "max_wait_minutes": 30,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "HOL_NT_2400",
+        "departure": "2026-12-26T00:00"
+      },
+      "note": "Exact midnight from previous day's holiday service is inclusive."
+    },
+    {
+      "case_id": "H06",
+      "stratum": "boundary",
+      "question": "On 2026-12-26 at 00:41 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 19 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-26",
+        "time": "00:41",
+        "origin": "Campus Library",
+        "destination": "Dorm Village",
+        "max_wait_minutes": 19,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_LD_0050",
+        "departure": "2026-12-26T00:50"
+      },
+      "note": "00:40 is already gone; 00:50 is next."
+    },
+    {
+      "case_id": "H07",
+      "stratum": "boundary",
+      "question": "On 2026-12-26 at 00:31 IST, find the latest direct shuttle departure from North Gate to Town Station within 40 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-26",
+        "time": "00:31",
+        "origin": "North Gate",
+        "destination": "Town Station",
+        "max_wait_minutes": 40,
+        "wheelchair_required": false,
+        "mode": "last"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_NT_0100",
+        "departure": "2026-12-26T01:00"
+      },
+      "note": "Latest departure by 01:11 is 01:00; holiday 00:45 is earlier."
+    },
+    {
+      "case_id": "H08",
+      "stratum": "boundary",
+      "question": "On 2026-12-27 at 00:04 IST, find the earliest direct shuttle departure from North Gate to Town Station within 1 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-27",
+        "time": "00:04",
+        "origin": "North Gate",
+        "destination": "Town Station",
+        "max_wait_minutes": 1,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_NT_2405",
+        "departure": "2026-12-27T00:05"
+      },
+      "note": "Inclusive end of one-minute window."
+    },
+    {
+      "case_id": "H09",
+      "stratum": "cross_midnight",
+      "question": "On 2026-12-26 at 23:59 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 60 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-26",
+        "time": "23:59",
+        "origin": "Campus Library",
+        "destination": "Dorm Village",
+        "max_wait_minutes": 60,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "SUN_LD_0020",
+        "departure": "2026-12-27T00:20"
+      },
+      "note": "Saturday 24:12 cancelled; Sunday 00:20 beats Saturday 24:27."
+    },
+    {
+      "case_id": "H10",
+      "stratum": "cross_midnight",
+      "question": "On 2026-12-26 at 23:56 IST, find the latest direct shuttle departure from North Gate to Town Station within 20 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-26",
+        "time": "23:56",
+        "origin": "North Gate",
+        "destination": "Town Station",
+        "max_wait_minutes": 20,
+        "wheelchair_required": false,
+        "mode": "last"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "SUN_NT_0010",
+        "departure": "2026-12-27T00:10"
+      },
+      "note": "Latest in window is Sunday 00:10, not Saturday 24:05."
+    },
+    {
+      "case_id": "H11",
+      "stratum": "cross_midnight",
+      "question": "On 2026-12-27 at 23:41 IST, find the earliest direct shuttle departure from North Gate to Town Station within 60 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-27",
+        "time": "23:41",
+        "origin": "North Gate",
+        "destination": "Town Station",
+        "max_wait_minutes": 60,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "SUN_NT_2415",
+        "departure": "2026-12-28T00:15"
+      },
+      "note": "Sunday 24:15 earlier than Monday 00:30."
+    },
+    {
+      "case_id": "H12",
+      "stratum": "cross_midnight",
+      "question": "On 2026-12-27 at 23:55 IST, find the earliest direct shuttle departure from Town Station to North Gate within 40 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-27",
+        "time": "23:55",
+        "origin": "Town Station",
+        "destination": "North Gate",
+        "max_wait_minutes": 40,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "WEEKDAY_TN_0015",
+        "departure": "2026-12-28T00:15"
+      },
+      "note": "Monday 00:15 is in window, and no Sunday 24+ trip on this route."
+    },
+    {
+      "case_id": "H13",
+      "stratum": "exceptions_cancellation",
+      "question": "On 2026-12-25 at 08:00 IST, find the earliest direct shuttle departure from North Gate to Town Station within 120 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-25",
+        "time": "08:00",
+        "origin": "North Gate",
+        "destination": "Town Station",
+        "max_wait_minutes": 120,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "no_service",
+        "trip_id": null,
+        "departure": null
+      },
+      "note": "Regular weekday removed by Dec25 holiday exception."
+    },
+    {
+      "case_id": "H14",
+      "stratum": "exceptions_cancellation",
+      "question": "On 2026-12-25 at 17:45 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 60 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-25",
+        "time": "17:45",
+        "origin": "Campus Library",
+        "destination": "Dorm Village",
+        "max_wait_minutes": 60,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "HOL_LD_1815",
+        "departure": "2026-12-25T18:15"
+      },
+      "note": "Holiday service activated only by explicit addition."
+    },
+    {
+      "case_id": "H15",
+      "stratum": "exceptions_cancellation",
+      "question": "On 2026-12-27 at 23:20 IST, find the earliest direct shuttle departure from North Gate to Town Station within 40 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-27",
+        "time": "23:20",
+        "origin": "North Gate",
+        "destination": "Town Station",
+        "max_wait_minutes": 40,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "EXTRA_NT_2335",
+        "departure": "2026-12-27T23:35"
+      },
+      "note": "Special Sunday service added; earlier regular 23:15 has departed."
+    },
+    {
+      "case_id": "H16",
+      "stratum": "exceptions_cancellation",
+      "question": "On 2026-12-26 at 23:59 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 45 minutes (inclusive). Wheelchair accessibility is required.",
+      "query": {
+        "date": "2026-12-26",
+        "time": "23:59",
+        "origin": "Campus Library",
+        "destination": "Dorm Village",
+        "max_wait_minutes": 45,
+        "wheelchair_required": true,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_LD_2427",
+        "departure": "2026-12-27T00:27"
+      },
+      "note": "00:12 canceled by service_date; 00:20 inaccessible; 00:27 confirmed accessible."
+    },
+    {
+      "case_id": "H17",
+      "stratum": "accessibility",
+      "question": "On 2026-12-26 at 00:30 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 12 minutes (inclusive). Wheelchair accessibility is required.",
+      "query": {
+        "date": "2026-12-26",
+        "time": "00:30",
+        "origin": "Campus Library",
+        "destination": "Dorm Village",
+        "max_wait_minutes": 12,
+        "wheelchair_required": true,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "unknown_accessibility",
+        "trip_id": null,
+        "departure": null
+      },
+      "note": "Sat 00:35 unknown; holiday 00:40 inaccessible; no confirmed accessible trips."
+    },
+    {
+      "case_id": "H18",
+      "stratum": "accessibility",
+      "question": "On 2026-12-26 at 00:30 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 30 minutes (inclusive). Wheelchair accessibility is required.",
+      "query": {
+        "date": "2026-12-26",
+        "time": "00:30",
+        "origin": "Campus Library",
+        "destination": "Dorm Village",
+        "max_wait_minutes": 30,
+        "wheelchair_required": true,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_LD_0050",
+        "departure": "2026-12-26T00:50"
+      },
+      "note": "Skip unknown/inaccessible; prefer confirmed wheelchair access."
+    },
+    {
+      "case_id": "H19",
+      "stratum": "accessibility",
+      "question": "On 2026-12-27 at 01:40 IST, find the earliest direct shuttle departure from Dorm Village to Campus Library within 15 minutes (inclusive). Wheelchair accessibility is required.",
+      "query": {
+        "date": "2026-12-27",
+        "time": "01:40",
+        "origin": "Dorm Village",
+        "destination": "Campus Library",
+        "max_wait_minutes": 15,
+        "wheelchair_required": true,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "unknown_accessibility",
+        "trip_id": null,
+        "departure": null
+      },
+      "note": "Sat 25:55 accessibility unknown and exactly at inclusive endpoint."
+    },
+    {
+      "case_id": "H20",
+      "stratum": "accessibility",
+      "question": "On 2026-12-27 at 00:31 IST, find the earliest direct shuttle departure from Town Station to North Gate within 45 minutes (inclusive). Wheelchair accessibility is required.",
+      "query": {
+        "date": "2026-12-27",
+        "time": "00:31",
+        "origin": "Town Station",
+        "destination": "North Gate",
+        "max_wait_minutes": 45,
+        "wheelchair_required": true,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_TN_2510",
+        "departure": "2026-12-27T01:10"
+      },
+      "note": "Sat 25:10 confirmed accessible; Sun 01:25 outside window."
+    },
+    {
+      "case_id": "H21",
+      "stratum": "ordinary_controls",
+      "question": "On 2026-12-28 at 08:30 IST, find the earliest direct shuttle departure from Campus Library to Dorm Village within 60 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-28",
+        "time": "08:30",
+        "origin": "Campus Library",
+        "destination": "Dorm Village",
+        "max_wait_minutes": 60,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "WEEKDAY_LD_0900",
+        "departure": "2026-12-28T09:00"
+      },
+      "note": "Ordinary weekday control."
+    },
+    {
+      "case_id": "H22",
+      "stratum": "ordinary_controls",
+      "question": "On 2026-12-26 at 16:30 IST, find the earliest direct shuttle departure from Dorm Village to Campus Library within 45 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-26",
+        "time": "16:30",
+        "origin": "Dorm Village",
+        "destination": "Campus Library",
+        "max_wait_minutes": 45,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "found",
+        "trip_id": "SAT_DL_1700",
+        "departure": "2026-12-26T17:00"
+      },
+      "note": "Ordinary weekend afternoon control."
+    },
+    {
+      "case_id": "H23",
+      "stratum": "ordinary_controls",
+      "question": "On 2026-12-25 at 18:00 IST, find the earliest direct shuttle departure from Campus Library to North Gate within 60 minutes (inclusive). Wheelchair accessibility is not required.",
+      "query": {
+        "date": "2026-12-25",
+        "time": "18:00",
+        "origin": "Campus Library",
+        "destination": "North Gate",
+        "max_wait_minutes": 60,
+        "wheelchair_required": false,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "no_service",
+        "trip_id": null,
+        "departure": null
+      },
+      "note": "Both stops exist, but no direct route."
+    },
+    {
+      "case_id": "H24",
+      "stratum": "ordinary_controls",
+      "question": "On 2026-12-27 at 08:00 IST, find the earliest direct shuttle departure from Dorm Village to Campus Library within 60 minutes (inclusive). Wheelchair accessibility is required.",
+      "query": {
+        "date": "2026-12-27",
+        "time": "08:00",
+        "origin": "Dorm Village",
+        "destination": "Campus Library",
+        "max_wait_minutes": 60,
+        "wheelchair_required": true,
+        "mode": "earliest"
+      },
+      "expected": {
+        "status": "unknown_accessibility",
+        "trip_id": null,
+        "departure": null
+      },
+      "note": "08:30 service exists but accessibility unknown; no confirmed accessible options."
+    }
+  ]
+}
